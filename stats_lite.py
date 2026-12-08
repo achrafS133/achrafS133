@@ -3,7 +3,6 @@ Lightweight stats updater for profile SVG cards.
 Skips heavy LOC/cache scanning (today.py). Works with a PAT that can read your public profile + repos.
 """
 import datetime
-import hashlib
 import os
 
 import requests
@@ -35,7 +34,7 @@ def gql(query: str, variables: dict | None = None) -> dict:
     return payload["data"]
 
 
-def total_contributions(login: str, start: str, end: str) -> int:
+def contributions_in_window(login: str, start: str, end: str) -> int:
     data = gql(
         """
         query ($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -53,6 +52,28 @@ def total_contributions(login: str, start: str, end: str) -> int:
             "totalContributions"
         ]
     )
+
+
+def total_contributions_all_time(login: str, created_at: str) -> int:
+    """GitHub GraphQL allows at most ~1 year per contributionsCollection query."""
+    start = datetime.datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    end = datetime.datetime.now(datetime.timezone.utc)
+    total = 0
+    window_start = start
+    max_span = datetime.timedelta(days=364)
+
+    while window_start < end:
+        window_end = min(window_start + max_span, end)
+        total += contributions_in_window(
+            login,
+            window_start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            window_end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        )
+        if window_end >= end:
+            break
+        window_start = window_end + datetime.timedelta(seconds=1)
+
+    return total
 
 
 def followers(login: str) -> int:
@@ -136,8 +157,7 @@ def main() -> None:
         {"login": USER_NAME},
     )["user"]["createdAt"]
 
-    now = datetime.datetime.now(datetime.timezone.utc)
-    commits = total_contributions(USER_NAME, acc, now.isoformat().replace("+00:00", "Z"))
+    commits = total_contributions_all_time(USER_NAME, acc)
     owned, contributed, stars = repo_counts(USER_NAME)
     fol = followers(USER_NAME)
 

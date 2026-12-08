@@ -1,0 +1,162 @@
+"""
+Lightweight stats updater for profile SVG cards.
+Skips heavy LOC/cache scanning (today.py). Works with a PAT that can read your public profile + repos.
+"""
+import datetime
+import hashlib
+import os
+
+import requests
+from lxml import etree
+
+USER_NAME = (os.environ.get("USER_NAME") or "achrafS133").strip()
+TOKEN = os.environ.get("ACCESS_TOKEN", "").strip()
+if not TOKEN:
+    raise SystemExit("Missing ACCESS_TOKEN repository secret.")
+
+HEADERS = {
+    "Authorization": f"Bearer {TOKEN}",
+    "Accept": "application/vnd.github+json",
+}
+
+
+def gql(query: str, variables: dict | None = None) -> dict:
+    resp = requests.post(
+        "https://api.github.com/graphql",
+        json={"query": query, "variables": variables or {}},
+        headers=HEADERS,
+        timeout=60,
+    )
+    if resp.status_code != 200:
+        raise SystemExit(f"GraphQL HTTP {resp.status_code}: {resp.text[:500]}")
+    payload = resp.json()
+    if payload.get("errors"):
+        raise SystemExit(f"GraphQL errors: {payload['errors']}")
+    return payload["data"]
+
+
+def total_contributions(login: str, start: str, end: str) -> int:
+    data = gql(
+        """
+        query ($login: String!, $from: DateTime!, $to: DateTime!) {
+          user(login: $login) {
+            contributionsCollection(from: $from, to: $to) {
+              contributionCalendar { totalContributions }
+            }
+          }
+        }
+        """,
+        {"login": login, "from": start, "to": end},
+    )
+    return int(
+        data["user"]["contributionsCollection"]["contributionCalendar"][
+            "totalContributions"
+        ]
+    )
+
+
+def followers(login: str) -> int:
+    data = gql(
+        """
+        query ($login: String!) {
+          user(login: $login) { followers { totalCount } }
+        }
+        """,
+        {"login": login},
+    )
+    return int(data["user"]["followers"]["totalCount"])
+
+
+def repo_counts(login: str) -> tuple[int, int, int]:
+    data = gql(
+        """
+        query ($login: String!) {
+          user(login: $login) {
+            owned: repositories(ownerAffiliations: OWNER) { totalCount }
+            contributed: repositories(
+              ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+            ) { totalCount }
+            stars: repositories(ownerAffiliations: OWNER, first: 100) {
+              nodes { stargazers { totalCount } }
+            }
+          }
+        }
+        """,
+        {"login": login},
+    )
+    user = data["user"]
+    owned = int(user["owned"]["totalCount"])
+    contributed = int(user["contributed"]["totalCount"])
+    stars = sum(int(n["stargazers"]["totalCount"] or 0) for n in user["stars"]["nodes"])
+    return owned, contributed, stars
+
+
+def find_and_replace(root, element_id: str, new_text: str) -> None:
+    element = root.find(f".//*[@id='{element_id}']")
+    if element is not None:
+        element.text = new_text
+
+
+def justify(root, element_id: str, new_text: str, length: int = 0) -> None:
+    if isinstance(new_text, int):
+        new_text = f"{new_text:,}"
+    new_text = str(new_text)
+    find_and_replace(root, element_id, new_text)
+    just_len = max(0, length - len(new_text))
+    dots = "" if just_len <= 2 else " " + ("." * just_len) + " "
+    if just_len == 1:
+        dots = " "
+    if just_len == 2:
+        dots = ". "
+    find_and_replace(root, f"{element_id}_dots", dots)
+
+
+def write_svg(path: str, metrics: dict) -> None:
+    tree = etree.parse(path)
+    root = tree.getroot()
+    justify(root, "commit_data", metrics["commits"], 22)
+    justify(root, "star_data", metrics["stars"], 14)
+    justify(root, "repo_data", metrics["repos"], 6)
+    justify(root, "contrib_data", metrics["contributed"])
+    justify(root, "follower_data", metrics["followers"], 10)
+    justify(root, "loc_data", metrics["loc_total"], 9)
+    justify(root, "loc_add", metrics["loc_add"])
+    justify(root, "loc_del", metrics["loc_del"], 7)
+    find_and_replace(
+        root, "last_updated", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S UTC")
+    )
+    tree.write(path, encoding="utf-8", xml_declaration=True)
+
+
+def main() -> None:
+    acc = gql(
+        """
+        query ($login: String!) { user(login: $login) { createdAt } }
+        """,
+        {"login": USER_NAME},
+    )["user"]["createdAt"]
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    commits = total_contributions(USER_NAME, acc, now.isoformat().replace("+00:00", "Z"))
+    owned, contributed, stars = repo_counts(USER_NAME)
+    fol = followers(USER_NAME)
+
+    metrics = {
+        "commits": commits,
+        "stars": stars,
+        "repos": owned,
+        "contributed": contributed,
+        "followers": fol,
+        "loc_total": "—",
+        "loc_add": "—",
+        "loc_del": "—",
+    }
+
+    for name in ("dark_mode.svg", "light_mode.svg"):
+        write_svg(name, metrics)
+
+    print("Updated SVG metrics:", metrics)
+
+
+if __name__ == "__main__":
+    main()

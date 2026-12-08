@@ -4,27 +4,21 @@
 
 ### Data Engineer · Software Developer · Full Stack · AI/ML
 
-Computer science graduate based in Morocco. I build data platforms, backend services, and applied ML systems with a focus on reliability and clarity.
+Computer science graduate based in Morocco. This repository is my **GitHub portfolio**—profile README, live stats, and selected work.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="achrafS133-dark_mode.svg">
-  <source media="(prefers-color-scheme: light)" srcset="achrafS133-light_mode.svg">
-  <img alt="GitHub activity overview" src="achrafS133-dark_mode.svg" width="960">
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
+  <img alt="Live portfolio statistics" src="dark_mode.svg" width="960">
 </picture>
 
----
+*Stats refresh daily via GitHub Actions (`today.py`).*
 
-## Me Working on Data Projects
-
-<div align="center">
-<img src="https://raw.githubusercontent.com/achrafS133/achrafS133/main/assets/data.png" alt="Spider-Man Data Roles Meme" width="500">
-
-*Data Engineer? Data Scientist? Data Analyst? Analytics Engineer? We're all just pointing at each other!*
 </div>
 
 ---
 
-## About Me
+## About
 
 ```python
 class Achraf:
@@ -34,16 +28,10 @@ class Achraf:
         self.role = "Data Engineer & Software Developer"
         self.location = "Morocco"
         self.education = "CS Graduate"
-        self.languages = ["Python", "JavaScript", "Java", "C++", "TypeScript"]
-        self.interests = ["Web Development", "AI/ML", "Game Development", "Open Source"]
-    
-    def current_focus(self):
-        return "Building innovative projects and contributing to open source"
-    
-    def hobbies(self):
-        return ["Chess", "Puzzles", "Gaming", "Exploring new technologies"]
-    
-    def quote(self):
+        self.stack = ["Python", "TypeScript", "Java", "SQL", "Docker"]
+        self.focus = ["Data platforms", "Backend APIs", "Applied ML"]
+
+    def approach(self):
         return "Ship reliable systems; document what matters; iterate in the open."
 ```
 
@@ -51,48 +39,34 @@ class Achraf:
 
 ## Tech Stack
 
-### Languages & Frameworks
+### Languages
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+### Data & Backend
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white)
 
 ### Frontend & Mobile
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-### Backend & Databases
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-
-### AI/ML & Data
+### AI / ML
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![Pygame](https://img.shields.io/badge/Pygame-FF6B6B?style=for-the-badge&logo=python&logoColor=white)
-![Stable Baselines3](https://img.shields.io/badge/Stable_Baselines3-FF6B6B?style=for-the-badge&logo=python&logoColor=white)
-![dbt](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white)
-
-### Tools & Technologies
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-FFC131?style=for-the-badge&logo=tauri&logoColor=black)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
 
 ---
 
-## GitHub Stats
+## GitHub Overview
 
 <div align="center">
 
@@ -101,112 +75,93 @@ class Achraf:
   <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=achrafS133&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0d1117"/>
 </a>
 
-<img src="https://github-readme-streak-stats-nine-phi.vercel.app/?user=achrafS133&theme=tokyonight&hide_border=true&background=0D1117" alt="GitHub Streak"/>
+<img src="https://github-readme-streak-stats-nine-phi.vercel.app/?user=achrafS133&theme=tokyonight&hide_border=true&background=0D1117" alt="GitHub streak"/>
 
 </div>
 
 ---
 
-## Featured Projects
+## Portfolio — Selected Projects
 
 ### AI & Machine Learning
 
 <details>
-<summary><b>CAN 2025 Guardian - Intelligent Security & Fan Assistant</b></summary>
+<summary><b>CAN 2025 Guardian — Security & fan operations (SOC)</b></summary>
 
-A state-of-the-art Security Operations Center (SOC) designed for the Africa Cup of Nations 2025 in Morocco. Combines Computer Vision (YOLOv8), Generative AI (GPT/Gemini/Claude), and Real-time Monitoring. Features threat detection, crowd counting, emotion analysis, and multilingual chatbot supporting Moroccan Darija.
+Computer vision (YOLOv8), generative AI, and real-time monitoring for large-scale sports events: threat cues, crowd metrics, emotion signals, and multilingual assistant workflows.
 
-**Tech Stack:** Python | FastAPI | React | TypeScript | YOLOv8 | OpenAI | Google Gemini | Docker
+**Stack:** Python · FastAPI · React · TypeScript · YOLOv8 · Docker
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/achrafS133/CAN2025_Project)
-
-</details>
-
-<details>
-<summary><b>VibroFlow AI - Predictive Maintenance System</b></summary>
-
-Intelligent system combining predictive maintenance and non-intrusive flow measurement through advanced vibration analysis using AI. Features 1D CNN, BiLSTM, and hybrid deep learning models for fault detection and condition monitoring of hydraulic systems and rotating machinery.
-
-**Tech Stack:** Python | PyTorch | Streamlit | scikit-learn | Deep Learning | Signal Processing
-
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/achrafS133/vibroflow-ai)
+[![Repository](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)](https://github.com/achrafS133/CAN2025_Project)
 
 </details>
 
 <details>
-<summary><b>MCP-Spring-Python-AI - Multi-Protocol Chatbot</b></summary>
+<summary><b>VibroFlow AI — Predictive maintenance</b></summary>
 
-A modular chatbot demonstrating Model Context Protocol (MCP) implementation with Spring Boot (SSE-based MCP client/server), Python/NodeJS (STDIO-mode MCP tools), and Angular frontend. Features multi-backend AI integration with Ollama Qwen3 model.
+Vibration-based fault detection and flow estimation with 1D CNN, BiLSTM, and hybrid models for rotating machinery and hydraulic systems.
 
-**Tech Stack:** Java | Spring Boot | Angular | Python | Node.js | Ollama | MCP Protocol
+**Stack:** Python · PyTorch · Streamlit · scikit-learn
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/achrafS133/mcp-spring-python-ai)
+[![Repository](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)](https://github.com/achrafS133/vibroflow-ai)
+
+</details>
+
+<details>
+<summary><b>MCP Spring Python AI — MCP modular assistant</b></summary>
+
+Model Context Protocol demo: Spring Boot SSE client/server, Python/Node STDIO tools, Angular UI, Ollama-backed models.
+
+**Stack:** Java · Spring Boot · Angular · Python · Node.js
+
+[![Repository](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)](https://github.com/achrafS133/mcp-spring-python-ai)
 
 </details>
 
 ### Data Engineering
 
 <details>
-<summary><b>NewsOps - News Intelligence Platform</b></summary>
+<summary><b>NewsOps — News intelligence platform</b></summary>
 
-A Next-Generation News Data Engineering platform leveraging Dagster, ClickHouse, and Neo4j for real-time analytics and knowledge graph generation. Features asset-based pipeline orchestration, real-time event streaming with Kafka, and interactive Streamlit dashboard.
+Dagster-orchestrated pipelines, Kafka streaming, ClickHouse analytics, and Neo4j knowledge graphs with a Streamlit surface.
 
-**Tech Stack:** TypeScript | Python | Dagster | Kafka | ClickHouse | Neo4j | Streamlit | Docker
+**Stack:** Python · TypeScript · Dagster · Kafka · ClickHouse · Neo4j
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/achrafS133/newsops)
+[![Repository](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)](https://github.com/achrafS133/newsops)
 
 </details>
 
 <details>
-<summary><b>FinanceETLHub - Finance Data Platform</b></summary>
+<summary><b>FinanceETLHub — Finance data platform</b></summary>
 
-A comprehensive, production-ready Data Engineering project simulating a Financial Data Platform. Features end-to-end ETL pipeline, Star Schema Data Warehouse, CDC simulation, multi-currency conversion, advanced fraud detection, and RFM customer segmentation.
+End-to-end ETL, star-schema warehouse, CDC simulation, fraud heuristics, and RFM segmentation with Airflow and PostgreSQL.
 
-**Tech Stack:** Python | PostgreSQL | Apache Airflow | Docker | GCP BigQuery | Streamlit
+**Stack:** Python · PostgreSQL · Airflow · Docker · BigQuery · Streamlit
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/achrafS133/FinanceETLHub)
+[![Repository](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)](https://github.com/achrafS133/FinanceETLHub)
 
 </details>
 
 ---
 
-## Contribution Graph
+## Activity
 
 ![GitHub Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=achrafS133&theme=tokyo-night&hide_border=true&area=true&height=300)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake.svg">
-  <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake-dark.svg">
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake-dark.svg">
 </picture>
 
 ---
 
-## GitHub Trophies
-
-![trophy](https://github-profile-trophy.vercel.app/?username=achrafS133&theme=darkhub&no-frame=true&column=7&margin-w=15&margin-h=15)
-
----
-
-## Current Focus
-
-<div align="center">
-
-| Building | Exploring | Learning | Contributing | Solving |
-|:---:|:---:|:---:|:---:|:---:|
-| Innovative web & mobile apps | AI/ML & reinforcement learning | New technologies & frameworks | Open source projects | Real-world problems with code |
-
-</div>
-
----
-
-## Connect With Me
+## Connect
 
 <div align="center">
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
-[![Portfolio](https://img.shields.io/badge/Terminal_Portfolio-0a0e12?style=for-the-badge&logo=google-chrome&logoColor=white)](https://achrafS133.github.io/portfolio/)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti@example.com)
 
@@ -214,28 +169,14 @@ A comprehensive, production-ready Data Engineering project simulating a Financia
 
 ---
 
-## Random Dev Quote
-
-![Quote](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
-
----
-
 <div align="center">
 
-### From [achrafS133](https://github.com/achrafS133)
+**"Code is like humor. When you have to explain it, it's bad."** — Cory House
 
-**"Code is like humor. When you have to explain it, it's bad."** - Cory House
-
-![Profile Views](https://komarev.com/ghpvc/?username=achrafS133&color=blueviolet&style=flat-square)
+![Profile views](https://komarev.com/ghpvc/?username=achrafS133&color=blueviolet&style=flat-square)
 ![Followers](https://img.shields.io/github/followers/achrafS133?label=Followers&style=flat-square&color=blue)
 ![Stars](https://img.shields.io/github/stars/achrafS133?label=Stars&style=flat-square&color=yellow)
 
-**Thanks for visiting! Feel free to fork, star, or contribute to any of my projects!**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer"/>
-
 </div>
 
----
-
-*This README is automatically updated daily via GitHub Actions*
+<!-- README and SVG stats maintained in achrafS133/achrafS133 -->

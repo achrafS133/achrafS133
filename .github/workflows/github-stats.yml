@@ -46,6 +46,9 @@ jobs:
       - name: Create cache directory
         run: mkdir -p cache
 
+      - name: Build neofetch engine SVG (ASCII + layout)
+        run: python build_engine_svg.py
+
       - name: Run stats script (lite)
         if: ${{ github.event.inputs.mode != 'full' }}
         env:

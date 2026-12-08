@@ -2,7 +2,7 @@
 
 <img src="assets/banner.png" width="100%" alt="Achraf ER-RAHOUTI — Data Engineer &amp; AI/ML" />
 
-
+<img src="assets/portrait.png" width="180" style="border-radius: 50%; border: 4px solid #0d1117; margin: 12px 0;" alt="ER-RAHOUTI Achraf" />
 
 # ER-RAHOUTI Achraf
 
@@ -20,7 +20,7 @@ Building production data platforms, real-time systems, and applied ML.
   <img alt="Live portfolio statistics (daily GitHub Actions)" src="dark_mode.svg" width="960">
 </picture>
 
-<sub>Metrics refresh daily via <code>stats_lite.py</code> · Workflow: <b>Update Profile Stats</b></sub>
+<sub>Neofetch-style <b>engine</b> (ASCII portrait + live stats) · <code>build_engine_svg.py</code> + <code>stats_lite.py</code> daily</sub>
 
 </div>
 

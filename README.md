@@ -54,10 +54,7 @@ I build reliable data platforms and intelligent systems that ship.
 
 ---
 
-## Contact
 
-[![Instagram](https://img.shields.io/badge/@0__ash__raf__0-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
-[![Email](https://img.shields.io/badge/achraf.errahouti.dev@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
 
 ---
 

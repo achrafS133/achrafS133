@@ -13,6 +13,11 @@ on:
         options:
           - lite
           - full
+      rebuild_layout:
+        description: "Rebuild SVG layout (resets stats placeholders — use only when art/layout changed)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -26,13 +31,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify ACCESS_TOKEN secret
+      - name: Resolve GitHub API token
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
         run: |
-          if [ -z "$ACCESS_TOKEN" ]; then
-            echo "::error::Add repository secret ACCESS_TOKEN (fine-grained or classic PAT)."
-            exit 1
+          if [ -n "$ACCESS_TOKEN" ]; then
+            echo "Using ACCESS_TOKEN secret for GitHub API."
+          else
+            echo "::warning::ACCESS_TOKEN not set — using GITHUB_TOKEN (public stats only)."
           fi
 
       - name: Set up Python
@@ -46,20 +52,24 @@ jobs:
       - name: Create cache directory
         run: mkdir -p cache
 
-      - name: Build neofetch engine SVG (ASCII + layout)
+      - name: Build neofetch engine SVG (layout)
+        if: ${{ github.event.inputs.rebuild_layout == true }}
         run: python build_engine_svg.py
 
       - name: Run stats script (lite)
         if: ${{ github.event.inputs.mode != 'full' }}
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           USER_NAME: achrafS133
+          BIRTHDAY: ${{ secrets.BIRTHDAY }}
         run: python stats_lite.py
 
       - name: Run stats script (full)
         if: ${{ github.event.inputs.mode == 'full' }}
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           USER_NAME: achrafS133
           BIRTHDAY: ${{ secrets.BIRTHDAY }}
         run: python today.py

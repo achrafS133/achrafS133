@@ -10,14 +10,17 @@ from dateutil import relativedelta
 from lxml import etree
 
 USER_NAME = (os.environ.get("USER_NAME") or "achrafS133").strip()
-TOKEN = os.environ.get("ACCESS_TOKEN", "").strip()
-if not TOKEN:
-    raise SystemExit("Missing ACCESS_TOKEN repository secret.")
+TOKEN = (
+    os.environ.get("ACCESS_TOKEN", "").strip()
+    or os.environ.get("GITHUB_TOKEN", "").strip()
+)
 
 HEADERS = {
-    "Authorization": f"Bearer {TOKEN}",
     "Accept": "application/vnd.github+json",
+    "User-Agent": "achrafS133-profile-stats",
 }
+if TOKEN:
+    HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 
 def gql(query: str, variables: dict | None = None, *, strict: bool = True) -> dict:
@@ -195,41 +198,106 @@ def write_svg(path: str, metrics: dict) -> None:
     tree.write(path, encoding="utf-8", xml_declaration=True)
 
 
-def main() -> None:
-    acc = gql(
-        """
-        query ($login: String!) { user(login: $login) { createdAt } }
-        """,
-        {"login": USER_NAME},
-    )["user"]["createdAt"]
+def public_metrics(login: str) -> dict:
+    """No PAT: public REST + contribution API (for local refresh and CI fallback)."""
+    user = requests.get(f"https://api.github.com/users/{login}", headers=HEADERS, timeout=60).json()
+    owned = int(user.get("public_repos", 0))
+    followers_count = int(user.get("followers", 0))
+    created = user.get("created_at", "2023-11-08T19:47:33Z")
+    start_year = int(created[:4])
 
-    commits = total_contributions_all_time(USER_NAME, acc)
-    owned, contributed, stars = repo_counts(USER_NAME)
-    fol = followers(USER_NAME)
+    stars = 0
+    page = 1
+    while page <= 10:
+        resp = requests.get(
+            f"https://api.github.com/users/{login}/repos",
+            params={"per_page": 100, "page": page, "type": "owner"},
+            headers=HEADERS,
+            timeout=60,
+        )
+        batch = resp.json()
+        if not isinstance(batch, list) or not batch:
+            break
+        stars += sum(int(r.get("stargazers_count", 0)) for r in batch)
+        if len(batch) < 100:
+            break
+        page += 1
 
-    bday_env = os.environ.get("BIRTHDAY", "2000-01-01")
-    try:
-        birthday = datetime.datetime.fromisoformat(bday_env)
-    except ValueError:
-        birthday = datetime.datetime(2000, 1, 1)
-    age = format_age(birthday)
+    commits = 0
+    end_year = datetime.datetime.now().year
+    for year in range(start_year, end_year + 1):
+        payload = requests.get(
+            f"https://github-contributions-api.jogruber.de/v4/{login}?y={year}",
+            timeout=60,
+        ).json()
+        total = payload.get("total") or {}
+        commits += int(total.get(str(year), total.get("lastYear", 0)))
 
-    metrics = {
+    bday_env = os.environ.get("BIRTHDAY", "")
+    age = "—"
+    if bday_env:
+        try:
+            birthday = datetime.datetime.fromisoformat(bday_env)
+            age = format_age(birthday)
+        except ValueError:
+            pass
+
+    return {
         "age": age,
         "commits": commits,
         "stars": stars,
         "repos": owned,
-        "contributed": contributed,
-        "followers": fol,
+        "contributed": owned,
+        "followers": followers_count,
         "loc_total": "—",
         "loc_add": "—",
         "loc_del": "—",
     }
 
-    for name in ("dark_mode.svg", "light_mode.svg"):
-        write_svg(name, metrics)
 
-    print("Updated SVG metrics:", metrics)
+def main() -> None:
+    def apply(metrics: dict, label: str) -> None:
+        for name in ("dark_mode.svg", "light_mode.svg"):
+            write_svg(name, metrics)
+        print(f"Updated SVG metrics ({label}):", metrics)
+
+    if not TOKEN:
+        apply(public_metrics(USER_NAME), "public API")
+        return
+
+    try:
+        acc = gql(
+            """
+            query ($login: String!) { user(login: $login) { createdAt } }
+            """,
+            {"login": USER_NAME},
+        )["user"]["createdAt"]
+
+        commits = total_contributions_all_time(USER_NAME, acc)
+        owned, contributed, stars = repo_counts(USER_NAME)
+        fol = followers(USER_NAME)
+
+        bday_env = os.environ.get("BIRTHDAY", "2000-01-01")
+        try:
+            birthday = datetime.datetime.fromisoformat(bday_env)
+        except ValueError:
+            birthday = datetime.datetime(2000, 1, 1)
+        age = format_age(birthday)
+
+        metrics = {
+            "age": age,
+            "commits": commits,
+            "stars": stars,
+            "repos": owned,
+            "contributed": contributed,
+            "followers": fol,
+            "loc_total": "—",
+            "loc_add": "—",
+            "loc_del": "—",
+        }
+        apply(metrics, "GraphQL")
+    except SystemExit:
+        apply(public_metrics(USER_NAME), "public API fallback")
 
 
 if __name__ == "__main__":

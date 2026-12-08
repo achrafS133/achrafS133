@@ -4,69 +4,75 @@
 
 # ER-RAHOUTI Achraf
 
-**Data & AI Engineer · Applied ML · GenAI Systems**  
-Morocco
+**Data & AI Engineer · Applied ML · GenAI Systems** · Morocco
 
-I build reliable data platforms and intelligent systems that ship.
+*I design lakehouse pipelines and agent systems that survive production — measured, governed, and shipped.*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
 
+### Live profile engine
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
-  <img alt="Live engine" src="dark_mode.svg" width="900">
+  <img alt="Neofetch engine — AI stack art and live GitHub metrics" src="dark_mode.svg" width="920">
 </picture>
-<sub>Neofetch-style engine · refreshed daily</sub>
+
+<sub>Terminal-style stats · AI stack artwork · auto-refreshed via GitHub Actions</sub>
 
 </div>
 
 ---
 
-## Focus
+## What I build
 
-- Production data platforms (lakehouse, streaming, governance)
-- Applied ML systems with clear metrics
-- Generative AI & multi-agent systems that are auditable
-
----
-
-## Selected Work
-
-| Project | What it solves | Stack |
-|---------|----------------|-------|
-| **[The Second Brain (CogOS)](https://github.com/achrafS133/SECOND_BRAIN)** | Unified enterprise knowledge + live telemetry with multi-agent orchestration | LangGraph · Graph-RAG · Neo4j · Qdrant · Kafka · FastAPI |
-| **[OpenAudit-HNS](https://github.com/achrafS133/openaudit-hns-)** | Ranks industrial shifts by energy-drift risk so limited teams audit what matters (precision@10 ≈ 0.98) | Explainable agent · Tool-calling · HITL · Ollama / NVIDIA NIM |
-| **[FinanceETLHub](https://github.com/achrafS133/FinanceETLHub)** | End-to-end finance data platform with RFM, fraud heuristics, and governed reporting | Airflow · Star-schema · Microsoft Fabric · BigQuery · Streamlit |
-| **[AgroGuard](https://github.com/achrafS133/AgroGuard)** | Azure lakehouse for food-price & market analytics with governed business dashboards | Databricks · Medallion · Unity Catalog · ADF · Power BI |
-| **[VibroFlow AI](https://github.com/achrafS133/vibroflow-ai)** | Fault detection on industrial vibration and pressure data | 1D-CNN · BiLSTM · XGBoost · Streamlit |
-| **[CID-GCN](https://github.com/achrafS133/cid_gcn_project)** | Chemical-disease relation extraction with a Gated Graph Convolutional Network (F1 0.865) | GCN · PyTorch · BioCreative V CDR |
+| Track | Examples |
+|-------|----------|
+| **Data platforms** | Lakehouse, Kafka streaming, governed ETL, Fabric / Databricks |
+| **Applied ML** | Time-series CV, graphs (GCN), evaluation with real KPIs |
+| **GenAI systems** | Multi-agent orchestration, RAG, tool-use, human-in-the-loop |
 
 ---
 
-## Stack
+## Selected work
+
+End-to-end repos with metrics, docs, and deployable paths — not demos for the drawer.
+
+| Project | Impact | Stack |
+|---------|--------|-------|
+| **[The Second Brain (CogOS)](https://github.com/achrafS133/SECOND_BRAIN)** | Enterprise knowledge + telemetry with multi-agent orchestration | LangGraph · Graph-RAG · Neo4j · Qdrant · Kafka · FastAPI |
+| **[OpenAudit-HNS](https://github.com/achrafS133/openaudit-hns-)** | Ranks shifts by energy-drift risk — **precision@10 ≈ 0.98** | Agents · Tool-calling · HITL · Ollama · NVIDIA NIM |
+| **[FinanceETLHub](https://github.com/achrafS133/FinanceETLHub)** | Finance lakehouse: RFM, fraud signals, reporting | Airflow · Star-schema · Fabric · BigQuery · Streamlit |
+| **[AgroGuard](https://github.com/achrafS133/AgroGuard)** | Food-price & market analytics on Azure | Databricks · Medallion · Unity Catalog · ADF · Power BI |
+| **[VibroFlow AI](https://github.com/achrafS133/vibroflow-ai)** | Industrial vibration / pressure fault detection | 1D-CNN · BiLSTM · XGBoost · Streamlit |
+| **[CID-GCN](https://github.com/achrafS133/cid_gcn_project)** | Chemical–disease relation extraction — **F1 0.865** | GCN · PyTorch · BioCreative V CDR |
+
+---
+
+## Stack & toolbox
 
 <div align="center">
 
-<img src="assets/toolbox-stickers.jpg" width="88%" alt="Toolbox — data, ML, cloud &amp; open source" />
+<img src="assets/toolbox-stickers.jpg" width="86%" alt="Developer toolbox — languages, data, AI and open source" />
 
 </div>
 
 **Languages** · Python · SQL · TypeScript · Java · Bash  
-**Data Platforms** · Databricks · Delta Lake · Airflow · Kafka · Spark · Fabric · PostgreSQL · BigQuery  
-**AI / ML** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Neo4j · Qdrant · Streamlit  
-**Ops & tools** · Linux · Docker · Azure · Power BI · Git · GitHub Actions · VS Code / Cursor
+**Data** · Databricks · Delta · Airflow · Kafka · Spark · Fabric · PostgreSQL · BigQuery  
+**AI** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Neo4j · Qdrant · Streamlit  
+**Delivery** · Linux · Docker · Azure · Power BI · Git · GitHub Actions · VS Code / Cursor
 
 ---
 
-## GitHub
+## GitHub activity
 
 <div align="center">
 
-<img height="155" src="https://github-readme-stats.vercel.app/api?username=achrafS133&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&bg_color=0d1117" alt="GitHub stats" />
-<img height="155" src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&layout=compact&langs_count=6&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Top languages" />
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=achrafS133&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&bg_color=0d1117&title_color=a5d6ff&icon_color=ffa657" alt="GitHub stats" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&layout=compact&langs_count=6&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=a5d6ff" alt="Top languages" />
 
 </div>
 
@@ -74,7 +80,8 @@ I build reliable data platforms and intelligent systems that ship.
 
 ```python
 class Achraf:
-    def __init__(self):
-        self.focus = ["Data platforms", "Applied ML", "Auditable GenAI systems"]
-        self.principle = "Ship reliable systems. Document what matters. Iterate in the open."
+    """Data & AI engineer — portfolio engine on the README above."""
+
+    focus = ("lakehouse", "applied ML", "auditable GenAI")
+    ship = "Build → measure → document → iterate in the open."
 ```

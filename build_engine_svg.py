@@ -18,6 +18,9 @@ ASCII_ROWS = 28
 ASCII_X, ASCII_Y = 28, 36
 ASCII_DY = 15
 ENGINE_ART = ROOT / "assets" / "ai-stack-engine.jpg"
+GITHUB_RAW = (
+    "https://raw.githubusercontent.com/achrafS133/achrafS133/main/assets/ai-stack-engine.jpg"
+)
 PANEL_W, PANEL_H = 348, 528
 PANEL_X, PANEL_Y = 20, 26
 SVG_HEIGHT = 580
@@ -96,54 +99,53 @@ def ascii_tspans(lines: list[str], x: int = ASCII_X, y0: int = ASCII_Y, dy: int 
 
 
 STATS_BLOCK = """
-<tspan x="390" y="28">achraf@portfolio</tspan> ———————————————————————————————————————————
+<tspan x="390" y="28" class="value">achraf@portfolio</tspan><tspan class="cc"> ~ $ </tspan><tspan class="key">neofetch</tspan><tspan class="cc"> —————————————————————————————</tspan>
 <tspan x="390" y="48" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">ER-RAHOUTI Achraf</tspan>
 <tspan x="390" y="68" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Data &amp; AI Engineer · GenAI</tspan>
-<tspan x="390" y="88" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Morocco 🇲🇦</tspan>
+<tspan x="390" y="88" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Morocco</tspan>
 <tspan x="390" y="108" class="cc">. </tspan><tspan class="key">Education</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">CS Graduate</tspan>
 <tspan x="390" y="128" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ..................... </tspan><tspan class="value" id="age_data">—</tspan>
 <tspan x="390" y="148" class="cc">. </tspan>
 <tspan x="390" y="168" class="cc">. </tspan><tspan class="key">Focus</tspan>.<tspan class="key">Data</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">Lakehouse · Streaming · Graphs</tspan>
-<tspan x="390" y="188" class="cc">. </tspan><tspan class="key">Focus</tspan>.<tspan class="key">AI</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">CV · Agents · Auditable GenAI</tspan>
+<tspan x="390" y="188" class="cc">. </tspan><tspan class="key">Focus</tspan>.<tspan class="key">AI</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">Agents · RAG · Auditable GenAI</tspan>
 <tspan x="390" y="208" class="cc">. </tspan><tspan class="key">Stack</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Python · Kafka · PyTorch · Docker</tspan>
 <tspan x="390" y="228" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">VS Code · Cursor · Databricks</tspan>
-<tspan x="390" y="258">— Contact —————————————————————————————————————————————</tspan>
-<tspan x="390" y="278" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">achraf-errahouti-13b819359</tspan>
-<tspan x="390" y="298" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">achrafS133</tspan>
-<tspan x="390" y="318" class="cc">. </tspan><tspan class="key">Instagram</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">@0_ash_raf_0</tspan>
-<tspan x="390" y="338" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">achraf.errahouti.dev@gmail.com</tspan>
-<tspan x="390" y="368">— GitHub Stats —————————————————————————————————————————</tspan>
-<tspan x="390" y="388" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">…</tspan> &#123;<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">…</tspan>&#125; | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> .......... </tspan><tspan class="value" id="star_data">…</tspan>
-<tspan x="390" y="408" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc" id="commit_data_dots"> .......... </tspan><tspan class="value" id="commit_data">…</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">…</tspan>
-<tspan x="390" y="428" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">—</tspan> ( <tspan class="addColor" id="loc_add">—</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">—</tspan><tspan class="delColor">--</tspan> )
-<tspan x="390" y="448" class="cc">. </tspan><tspan class="key">Engine refresh</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value" id="last_updated">pending</tspan>
+<tspan x="390" y="258" class="accent">— AI STACK ————————————————————————————————————————————</tspan>
+<tspan x="390" y="278" class="cc">. </tspan><tspan class="value">LangGraph</tspan><tspan class="cc"> · </tspan><tspan class="value">Neo4j</tspan><tspan class="cc"> · </tspan><tspan class="value">Qdrant</tspan><tspan class="cc"> · </tspan><tspan class="value">Ollama</tspan>
+<tspan x="390" y="298" class="cc">. </tspan><tspan class="value">Fabric</tspan><tspan class="cc"> · </tspan><tspan class="value">Airflow</tspan><tspan class="cc"> · </tspan><tspan class="value">FastAPI</tspan><tspan class="cc"> · </tspan><tspan class="value">MLflow</tspan>
+<tspan x="390" y="328" class="accent">— GITHUB STATS ———————————————————————————————————————</tspan>
+<tspan x="390" y="348" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">…</tspan> &#123;<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">…</tspan>&#125; | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> .......... </tspan><tspan class="value" id="star_data">…</tspan>
+<tspan x="390" y="368" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc" id="commit_data_dots"> .......... </tspan><tspan class="value" id="commit_data">…</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">…</tspan>
+<tspan x="390" y="388" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">—</tspan> ( <tspan class="addColor" id="loc_add">—</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">—</tspan><tspan class="delColor">--</tspan> )
+<tspan x="390" y="408" class="cc">. </tspan><tspan class="key">Last sync</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value" id="last_updated">pending</tspan>
 """
 
 
 def svg(theme: str) -> str:
     if theme == "dark":
-        bg, ascii_fill = "#161b22", "#c9d1d9"
+        bg = "#161b22"
         panel_stroke, panel_fill = "#30363d", "#0d1117"
         key, value = "#ffa657", "#a5d6ff"
         cc = "#616e7f"
+        accent_fill = "#22d3ee"
+        glow = "#a371f7"
     else:
-        bg, ascii_fill = "#ffffff", "#24292f"
+        bg = "#ffffff"
         panel_stroke, panel_fill = "#d0d7de", "#f6f8fa"
         key, value = "#953800", "#0550ae"
         cc = "#8c959f"
+        accent_fill = "#0969da"
+        glow = "#8250df"
 
-    art_href = (
-        "assets/ai-stack-engine.jpg"
-        if ENGINE_ART.exists()
-        else "assets/portrait.png"
-    )
-    accent = "#22d3ee" if theme == "dark" else "#0969da"
+    art_href = GITHUB_RAW if ENGINE_ART.exists() else "assets/portrait.png"
+    accent = accent_fill
 
     return f"""<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Consolas, 'Courier New', monospace" width="985px" height="{SVG_HEIGHT}px" font-size="15px">
 <style>
 .key {{fill: {key};}}
 .value {{fill: {value};}}
+.accent {{fill: {accent_fill};}}
 .addColor {{fill: #3fb950;}}
 .delColor {{fill: #f85149;}}
 .cc {{fill: {cc};}}
@@ -157,7 +159,8 @@ text, tspan {{white-space: pre;}}
 <rect width="985px" height="{SVG_HEIGHT}px" fill="{bg}" rx="15"/>
 <rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="{panel_fill}"/>
 <image href="{art_href}" xlink:href="{art_href}" x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#engine_art_clip)"/>
-<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="none" stroke="{accent}" stroke-width="2" opacity="0.85"/>
+<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="none" stroke="{glow}" stroke-width="2.5" opacity="0.35"/>
+<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="none" stroke="{accent}" stroke-width="1.75" opacity="0.9"/>
 <rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="none" stroke="{panel_stroke}" stroke-width="1"/>
 <text x="390" y="28" fill="#c9d1d9">
 {STATS_BLOCK}

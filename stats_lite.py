@@ -6,6 +6,7 @@ import datetime
 import os
 
 import requests
+from dateutil import relativedelta
 from lxml import etree
 
 USER_NAME = (os.environ.get("USER_NAME") or "achrafS133").strip()
@@ -168,9 +169,18 @@ def justify(root, element_id: str, new_text: str, length: int = 0) -> None:
     find_and_replace(root, f"{element_id}_dots", dots)
 
 
+def format_age(birthday: datetime.datetime) -> str:
+    diff = relativedelta.relativedelta(datetime.datetime.now(), birthday)
+    return (
+        f"{diff.years} yrs, {diff.months} mo, {diff.days} d"
+    )
+
+
 def write_svg(path: str, metrics: dict) -> None:
     tree = etree.parse(path)
     root = tree.getroot()
+    if metrics.get("age"):
+        justify(root, "age_data", metrics["age"], 22)
     justify(root, "commit_data", metrics["commits"], 22)
     justify(root, "star_data", metrics["stars"], 14)
     justify(root, "repo_data", metrics["repos"], 6)
@@ -197,7 +207,15 @@ def main() -> None:
     owned, contributed, stars = repo_counts(USER_NAME)
     fol = followers(USER_NAME)
 
+    bday_env = os.environ.get("BIRTHDAY", "2000-01-01")
+    try:
+        birthday = datetime.datetime.fromisoformat(bday_env)
+    except ValueError:
+        birthday = datetime.datetime(2000, 1, 1)
+    age = format_age(birthday)
+
     metrics = {
+        "age": age,
         "commits": commits,
         "stars": stars,
         "repos": owned,

@@ -11,9 +11,10 @@ except ImportError:
 ROOT = Path(__file__).parent
 PORTRAIT = ROOT / "assets" / "portrait.png"
 CHARS = "@%#*+=-:. "
+SVG_HEIGHT = 580
 
 
-def portrait_ascii(width: int = 38, max_lines: int = 28) -> list[str]:
+def portrait_ascii(width: int = 38, max_lines: int = 30) -> list[str]:
     if Image is None or not PORTRAIT.exists():
         return [
             "        *** achrafS133 engine ***        ",
@@ -37,7 +38,7 @@ def portrait_ascii(width: int = 38, max_lines: int = 28) -> list[str]:
     return lines[:max_lines]
 
 
-def ascii_tspans(lines: list[str], x: int = 15, y0: int = 30, dy: int = 18) -> str:
+def ascii_tspans(lines: list[str], x: int = 15, y0: int = 28, dy: int = 17) -> str:
     parts = []
     for i, line in enumerate(lines):
         y = y0 + i * dy
@@ -47,21 +48,27 @@ def ascii_tspans(lines: list[str], x: int = 15, y0: int = 30, dy: int = 18) -> s
 
 
 STATS_BLOCK = """
-<tspan x="390" y="30">achraf@portfolio</tspan> ———————————————————————————————————————————
-<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Data &amp; AI Engineer · GenAI</tspan>
-<tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Morocco</tspan>
-<tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Focus</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">Pipelines · APIs · CV</tspan>
-<tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Stack</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Python · TS · FastAPI · Docker</tspan>
-<tspan x="390" y="130" class="cc">. </tspan>
-<tspan x="390" y="150" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">achraf-er-rahouti</tspan>
-<tspan x="390" y="170" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">achrafS133</tspan>
-<tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Instagram</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">0_ash_raf_0</tspan>
-<tspan x="390" y="210" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">achraf.errahouti.dev@gmail.com</tspan>
-<tspan x="390" y="240">— GitHub engine ——————————————————————————————————————————</tspan>
-<tspan x="390" y="260" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">0</tspan> &#123;<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">0</tspan>&#125; | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> .......... </tspan><tspan class="value" id="star_data">0</tspan>
-<tspan x="390" y="280" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> ................ </tspan><tspan class="value" id="commit_data">0</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">0</tspan>
-<tspan x="390" y="300" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">—</tspan> ( <tspan class="addColor" id="loc_add">—</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">—</tspan><tspan class="delColor">--</tspan> )
-<tspan x="390" y="320" class="cc">. </tspan><tspan class="key">Updated</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value" id="last_updated">Never</tspan>
+<tspan x="390" y="28">achraf@portfolio</tspan> ———————————————————————————————————————————
+<tspan x="390" y="48" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">ER-RAHOUTI Achraf</tspan>
+<tspan x="390" y="68" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Data &amp; AI Engineer · GenAI</tspan>
+<tspan x="390" y="88" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Morocco 🇲🇦</tspan>
+<tspan x="390" y="108" class="cc">. </tspan><tspan class="key">Education</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">CS Graduate</tspan>
+<tspan x="390" y="128" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ..................... </tspan><tspan class="value" id="age_data">—</tspan>
+<tspan x="390" y="148" class="cc">. </tspan>
+<tspan x="390" y="168" class="cc">. </tspan><tspan class="key">Focus</tspan>.<tspan class="key">Data</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">Lakehouse · Streaming · Graphs</tspan>
+<tspan x="390" y="188" class="cc">. </tspan><tspan class="key">Focus</tspan>.<tspan class="key">AI</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">CV · Agents · Auditable GenAI</tspan>
+<tspan x="390" y="208" class="cc">. </tspan><tspan class="key">Stack</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Python · Kafka · PyTorch · Docker</tspan>
+<tspan x="390" y="228" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">VS Code · Cursor · Databricks</tspan>
+<tspan x="390" y="258">— Contact —————————————————————————————————————————————</tspan>
+<tspan x="390" y="278" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">achraf-errahouti-13b819359</tspan>
+<tspan x="390" y="298" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">achrafS133</tspan>
+<tspan x="390" y="318" class="cc">. </tspan><tspan class="key">Instagram</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">@0_ash_raf_0</tspan>
+<tspan x="390" y="338" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">achraf.errahouti.dev@gmail.com</tspan>
+<tspan x="390" y="368">— GitHub Stats —————————————————————————————————————————</tspan>
+<tspan x="390" y="388" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">…</tspan> &#123;<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">…</tspan>&#125; | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> .......... </tspan><tspan class="value" id="star_data">…</tspan>
+<tspan x="390" y="408" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc" id="commit_data_dots"> .......... </tspan><tspan class="value" id="commit_data">…</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">…</tspan>
+<tspan x="390" y="428" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">—</tspan> ( <tspan class="addColor" id="loc_add">—</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">—</tspan><tspan class="delColor">--</tspan> )
+<tspan x="390" y="448" class="cc">. </tspan><tspan class="key">Engine refresh</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value" id="last_updated">pending</tspan>
 """
 
 
@@ -79,7 +86,7 @@ def svg(theme: str) -> str:
     ascii_block = ascii_tspans(ascii_lines)
 
     return f"""<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="Consolas, 'Courier New', monospace" width="985px" height="530px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Consolas, 'Courier New', monospace" width="985px" height="{SVG_HEIGHT}px" font-size="15px">
 <style>
 .key {{fill: {key};}}
 .value {{fill: {value};}}
@@ -88,11 +95,11 @@ def svg(theme: str) -> str:
 .cc {{fill: {cc};}}
 text, tspan {{white-space: pre;}}
 </style>
-<rect width="985px" height="530px" fill="{bg}" rx="15"/>
-<text x="15" y="30" fill="{ascii_fill}" class="ascii">
+<rect width="985px" height="{SVG_HEIGHT}px" fill="{bg}" rx="15"/>
+<text x="15" y="28" fill="{ascii_fill}" class="ascii">
 {ascii_block}
 </text>
-<text x="390" y="30" fill="#c9d1d9">
+<text x="390" y="28" fill="#c9d1d9">
 {STATS_BLOCK}
 </text>
 </svg>

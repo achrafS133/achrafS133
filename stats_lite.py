@@ -19,7 +19,7 @@ HEADERS = {
 }
 
 
-def gql(query: str, variables: dict | None = None) -> dict:
+def gql(query: str, variables: dict | None = None, *, strict: bool = True) -> dict:
     resp = requests.post(
         "https://api.github.com/graphql",
         json={"query": query, "variables": variables or {}},
@@ -27,10 +27,14 @@ def gql(query: str, variables: dict | None = None) -> dict:
         timeout=60,
     )
     if resp.status_code != 200:
-        raise SystemExit(f"GraphQL HTTP {resp.status_code}: {resp.text[:500]}")
+        if strict:
+            raise SystemExit(f"GraphQL HTTP {resp.status_code}: {resp.text[:500]}")
+        return {}
     payload = resp.json()
     if payload.get("errors"):
-        raise SystemExit(f"GraphQL errors: {payload['errors']}")
+        if strict:
+            raise SystemExit(f"GraphQL errors: {payload['errors']}")
+        return payload.get("data") or {}
     return payload["data"]
 
 
@@ -88,7 +92,7 @@ def followers(login: str) -> int:
     return int(data["user"]["followers"]["totalCount"])
 
 
-def repo_counts(login: str) -> tuple[int, int, int]:
+def repo_counts(login: str) -> tuple[int, int, int | str]:
     data = gql(
         """
         query ($login: String!) {
@@ -97,9 +101,6 @@ def repo_counts(login: str) -> tuple[int, int, int]:
             contributed: repositories(
               ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
             ) { totalCount }
-            stars: repositories(ownerAffiliations: OWNER, first: 100) {
-              nodes { stargazers { totalCount } }
-            }
           }
         }
         """,
@@ -108,8 +109,43 @@ def repo_counts(login: str) -> tuple[int, int, int]:
     user = data["user"]
     owned = int(user["owned"]["totalCount"])
     contributed = int(user["contributed"]["totalCount"])
-    stars = sum(int(n["stargazers"]["totalCount"] or 0) for n in user["stars"]["nodes"])
+    stars = sum_owned_stars(login)
     return owned, contributed, stars
+
+
+def sum_owned_stars(login: str) -> int | str:
+    """Sum stargazerCount on owned repos. Fine-grained PATs may only see some repos."""
+    total = 0
+    cursor = None
+    pages = 0
+    while pages < 20:
+        data = gql(
+            """
+            query ($login: String!, $after: String) {
+              user(login: $login) {
+                repositories(ownerAffiliations: OWNER, first: 50, after: $after) {
+                  nodes { stargazerCount }
+                  pageInfo { hasNextPage endCursor }
+                }
+              }
+            }
+            """,
+            {"login": login, "after": cursor},
+            strict=False,
+        )
+        repos = (data.get("user") or {}).get("repositories")
+        if not repos:
+            break
+        nodes = repos.get("nodes") or []
+        for node in nodes:
+            if node and node.get("stargazerCount") is not None:
+                total += int(node["stargazerCount"])
+        page_info = repos.get("pageInfo") or {}
+        if not page_info.get("hasNextPage"):
+            return total
+        cursor = page_info.get("endCursor")
+        pages += 1
+    return total if pages > 0 else "—"
 
 
 def find_and_replace(root, element_id: str, new_text: str) -> None:

@@ -37,60 +37,19 @@ problem solver — no, I won't fix your computer
 
 ---
 
-## Toolbox — sticker-wall energy
+## Toolbox
 
 <div align="center">
 
-<img src="assets/toolbox-collage-a.jpg" width="48%" alt="Dev toolbox collage" />
-<img src="assets/toolbox-collage-b.jpg" width="48%" alt="Open source &amp; stacks collage" />
+<img src="assets/toolbox-wall.jpg" width="92%" alt="Stacks &amp; tools I work with — data, ML, cloud, open source" />
 
-<br/><br/>
-
-[![skills](https://go.skillicons.dev/icons?i=python,java,ts,sql,docker,kubernetes,linux,bash,git,github,gitlab,postman,vscode,pycharm,databricks,azure,aws,gcp,kafka,spark,airflow,postgres,mysql,mongodb,redis,neo4j,fastapi,flask,react,pytorch,tensorflow,opencv,powerbi,figma,nginx&perline=12)](https://skillicons.dev)
+<sub>Python · lakehouse · streaming · GenAI · Azure · Linux — one stack, shipped in production.</sub>
 
 </div>
 
-**Languages & runtimes**  
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-CC2927?style=flat-square&logo=microsoft&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-
-**Data & lakehouse**  
-![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white)
-![Delta Lake](https://img.shields.io/badge/Delta_Lake-00ADD8?style=flat-square)
-![Apache Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-![Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![Fabric](https://img.shields.io/badge/Microsoft_Fabric-0078D4?style=flat-square&logo=microsoft&logoColor=white)
-![BigQuery](https://img.shields.io/badge/BigQuery-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-
-**AI / ML / GenAI**  
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square)
-![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
-![Qdrant](https://img.shields.io/badge/Qdrant-DC382D?style=flat-square)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-
-**Ops & delivery**  
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-
-<sub>Linux · open source · if it works, ship it — then document it.</sub>
-
 ---
 
-## Projects — wall of builds
-
-> Drop-style cards · each repo is a sticker on the laptop lid.
+## Selected projects
 
 <table>
 <tr>

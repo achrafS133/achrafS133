@@ -2,8 +2,6 @@
 
 <img src="assets/banner.png" width="100%" alt="ER-RAHOUTI Achraf — Data &amp; AI Engineer" />
 
-<img src="assets/portrait.png" width="160" style="border-radius: 50%; border: 4px solid #0d1117; margin: 14px 0;" alt="Achraf" />
-
 # ER-RAHOUTI Achraf
 
 **Data & AI Engineer · Applied ML · GenAI Systems**  

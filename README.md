@@ -1,10 +1,16 @@
 <div align="center">
 
-# Hi, I'm ER-RAHOUTI Achraf
+# ER-RAHOUTI Achraf
 
-### Software Developer | Full Stack Enthusiast | AI/ML Engineer | Data Engineer
+### Data Engineer · Software Developer · Full Stack · AI/ML
 
-**Welcome to my GitHub profile!**
+Computer science graduate based in Morocco. I build data platforms, backend services, and applied ML systems with a focus on reliability and clarity.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="achrafS133-dark_mode.svg">
+  <source media="(prefers-color-scheme: light)" srcset="achrafS133-light_mode.svg">
+  <img alt="GitHub activity overview" src="achrafS133-dark_mode.svg" width="960">
+</picture>
 
 ---
 
@@ -25,7 +31,7 @@ class Achraf:
     def __init__(self):
         self.name = "ER-RAHOUTI Achraf"
         self.username = "achrafS133"
-        self.role = "Software Developer & ML Engineer"
+        self.role = "Data Engineer & Software Developer"
         self.location = "Morocco"
         self.education = "CS Graduate"
         self.languages = ["Python", "JavaScript", "Java", "C++", "TypeScript"]
@@ -37,11 +43,8 @@ class Achraf:
     def hobbies(self):
         return ["Chess", "Puzzles", "Gaming", "Exploring new technologies"]
     
-    def fun_fact(self):
-        return "I can debug code faster than I can explain what I'm doing"
-    
     def quote(self):
-        return "I like building and shipping projects. Up for a game or have a project idea? Let me know!"
+        return "Ship reliable systems; document what matters; iterate in the open."
 ```
 
 ---
@@ -171,6 +174,19 @@ A comprehensive, production-ready Data Engineering project simulating a Financia
 
 ![GitHub Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=achrafS133&theme=tokyo-night&hide_border=true&area=true&height=300)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake.svg">
+  <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/achrafS133/achrafS133/output/github-contribution-grid-snake-dark.svg">
+</picture>
+
+---
+
+## GitHub Trophies
+
+![trophy](https://github-profile-trophy.vercel.app/?username=achrafS133&theme=darkhub&no-frame=true&column=7&margin-w=15&margin-h=15)
+
+---
 
 ## Current Focus
 
@@ -190,12 +206,19 @@ A comprehensive, production-ready Data Engineering project simulating a Financia
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
+[![Portfolio](https://img.shields.io/badge/Terminal_Portfolio-0a0e12?style=for-the-badge&logo=google-chrome&logoColor=white)](https://achrafS133.github.io/portfolio/)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti@example.com)
 
 </div>
 
+---
 
+## Random Dev Quote
+
+![Quote](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
+
+---
 
 <div align="center">
 

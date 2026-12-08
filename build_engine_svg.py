@@ -48,7 +48,7 @@ def ascii_tspans(lines: list[str], x: int = 15, y0: int = 30, dy: int = 18) -> s
 
 STATS_BLOCK = """
 <tspan x="390" y="30">achraf@portfolio</tspan> ———————————————————————————————————————————
-<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Data Engineer &amp; Applied ML</tspan>
+<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Data &amp; AI Engineer · GenAI</tspan>
 <tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Morocco</tspan>
 <tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Focus</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">Pipelines · APIs · CV</tspan>
 <tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Stack</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Python · TS · FastAPI · Docker</tspan>

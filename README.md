@@ -48,9 +48,16 @@ I build reliable data platforms and intelligent systems that ship.
 
 ## Stack
 
-**Languages** · Python · SQL · TypeScript · Java  
-**Data Platforms** · Databricks · Delta Lake · Airflow · Kafka · Fabric · PostgreSQL · BigQuery  
-**AI / ML** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Power BI · Docker
+<div align="center">
+
+<img src="assets/toolbox-stickers.jpg" width="88%" alt="Toolbox — data, ML, cloud &amp; open source" />
+
+</div>
+
+**Languages** · Python · SQL · TypeScript · Java · Bash  
+**Data Platforms** · Databricks · Delta Lake · Airflow · Kafka · Spark · Fabric · PostgreSQL · BigQuery  
+**AI / ML** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Neo4j · Qdrant · Streamlit  
+**Ops & tools** · Linux · Docker · Azure · Power BI · Git · GitHub Actions · VS Code / Cursor
 
 ---
 

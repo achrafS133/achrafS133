@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/profile.jpg" alt="ER-RAHOUTI Achraf" width="200" style="border-radius: 50%; border: 3px solid #30363d; margin-bottom: 16px;" />
+
 # ER-RAHOUTI Achraf
 
 ### Data Engineer · Software Developer · Full Stack · AI/ML

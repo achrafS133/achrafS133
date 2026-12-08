@@ -54,10 +54,6 @@ I build reliable data platforms and intelligent systems that ship.
 
 ---
 
-
-
----
-
 ## GitHub
 
 <div align="center">

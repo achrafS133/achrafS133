@@ -4,33 +4,79 @@ from __future__ import annotations
 from pathlib import Path
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 except ImportError:
-    Image = None
+    Image = None  # type: ignore[misc, assignment]
+    ImageEnhance = ImageFilter = ImageOps = None  # type: ignore[misc, assignment]
 
 ROOT = Path(__file__).parent
 PORTRAIT = ROOT / "assets" / "portrait.png"
-CHARS = "@%#*+=-:. "
+# Dark blocks on GitHub's dark panel — light skin reads as denser glyphs.
+CHARS = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+ASCII_COLS = 32
+ASCII_ROWS = 28
+ASCII_X, ASCII_Y = 28, 36
+ASCII_DY = 15
+PANEL_W, PANEL_H = 348, 434
 SVG_HEIGHT = 580
 
 
-def portrait_ascii(width: int = 38, max_lines: int = 30) -> list[str]:
-    if Image is None or not PORTRAIT.exists():
+def _portrait_source() -> "Image.Image | None":
+    if Image is None:
+        return None
+    for path in (PORTRAIT, ROOT / "assets" / "profile.jpg"):
+        if path.exists():
+            return Image.open(path).convert("RGB")
+    return None
+
+
+def _prepare_gray(img: "Image.Image", width: int) -> "Image.Image":
+    w, h = img.size
+    left, top = int(w * 0.14), int(h * 0.06)
+    right, bottom = int(w * 0.86), int(h * 0.78)
+    img = img.crop((left, top, right, bottom))
+    gray = img.convert("L")
+    gray = ImageOps.autocontrast(gray, cutoff=2)
+    gray = ImageEnhance.Contrast(gray).enhance(1.65)
+    gray = ImageEnhance.Brightness(gray).enhance(1.05)
+    gray = gray.filter(ImageFilter.UnsharpMask(radius=1.2, percent=90, threshold=3))
+    target_h = max(int(gray.height * (width / gray.width) * 0.52), 14)
+    return gray.resize((width, target_h), Image.Resampling.LANCZOS)
+
+
+def _bg_cutoff(gray: "Image.Image") -> int:
+    w, h = gray.size
+    samples = [
+        gray.getpixel((0, 0)),
+        gray.getpixel((w - 1, 0)),
+        gray.getpixel((0, h - 1)),
+        gray.getpixel((w - 1, h - 1)),
+        gray.getpixel((w // 2, 0)),
+    ]
+    return min(72, int(sum(samples) / len(samples)) + 22)
+
+
+def portrait_ascii(width: int = ASCII_COLS, max_lines: int = ASCII_ROWS) -> list[str]:
+    src = _portrait_source()
+    if src is None:
         return [
-            "        *** achrafS133 engine ***        ",
-            "      @@@@@@@@@@@@@@@@@@@@@@@@      ",
-            "    @@  data · ml · pipelines  @@    ",
-            "      @@@@@@@@@@@@@@@@@@@@@@@@      ",
+            "      achrafS133 · engine      ",
+            "    data · ml · platforms     ",
         ]
-    img = Image.open(PORTRAIT).convert("L")
-    h = max(int(img.height * (width / img.width) * 0.55), 12)
-    img = img.resize((width, h))
+    gray = _prepare_gray(src, width)
+    cutoff = _bg_cutoff(gray)
+    last = len(CHARS) - 1
     lines: list[str] = []
-    for y in range(img.height):
-        row = "".join(
-            CHARS[p * len(CHARS) // 256] for p in (img.getpixel((x, y)) for x in range(width))
-        )
-        lines.append(row.rstrip())
+    for y in range(gray.height):
+        row: list[str] = []
+        for x in range(width):
+            p = gray.getpixel((x, y))
+            if p <= cutoff:
+                row.append(" ")
+                continue
+            idx = (p - cutoff) * last // max(1, 255 - cutoff)
+            row.append(CHARS[min(last, idx)])
+        lines.append("".join(row).rstrip())
     while lines and not lines[-1].strip():
         lines.pop()
     while lines and not lines[0].strip():
@@ -38,7 +84,7 @@ def portrait_ascii(width: int = 38, max_lines: int = 30) -> list[str]:
     return lines[:max_lines]
 
 
-def ascii_tspans(lines: list[str], x: int = 15, y0: int = 28, dy: int = 17) -> str:
+def ascii_tspans(lines: list[str], x: int = ASCII_X, y0: int = ASCII_Y, dy: int = ASCII_DY) -> str:
     parts = []
     for i, line in enumerate(lines):
         y = y0 + i * dy
@@ -74,19 +120,22 @@ STATS_BLOCK = """
 
 def svg(theme: str) -> str:
     if theme == "dark":
-        bg, ascii_fill = "#161b22", "#8b949e"
+        bg, ascii_fill = "#161b22", "#c9d1d9"
+        panel_stroke, panel_fill = "#30363d", "#0d1117"
         key, value = "#ffa657", "#a5d6ff"
         cc = "#616e7f"
     else:
-        bg, ascii_fill = "#ffffff", "#57606a"
+        bg, ascii_fill = "#ffffff", "#24292f"
+        panel_stroke, panel_fill = "#d0d7de", "#f6f8fa"
         key, value = "#953800", "#0550ae"
         cc = "#8c959f"
 
     ascii_lines = portrait_ascii()
     ascii_block = ascii_tspans(ascii_lines)
+    portrait_href = "assets/portrait.png"
 
     return f"""<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="Consolas, 'Courier New', monospace" width="985px" height="{SVG_HEIGHT}px" font-size="15px">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Consolas, 'Courier New', monospace" width="985px" height="{SVG_HEIGHT}px" font-size="15px">
 <style>
 .key {{fill: {key};}}
 .value {{fill: {value};}}
@@ -94,9 +143,22 @@ def svg(theme: str) -> str:
 .delColor {{fill: #f85149;}}
 .cc {{fill: {cc};}}
 text, tspan {{white-space: pre;}}
+.ascii {{font-size: 13.5px; letter-spacing: -0.5px;}}
 </style>
+<defs>
+<clipPath id="portrait_clip">
+<rect x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" rx="14"/>
+</clipPath>
+<linearGradient id="portrait_shade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="{panel_fill}" stop-opacity="0"/>
+<stop offset="100%" stop-color="{panel_fill}" stop-opacity="0.35"/>
+</linearGradient>
+</defs>
 <rect width="985px" height="{SVG_HEIGHT}px" fill="{bg}" rx="15"/>
-<text x="15" y="28" fill="{ascii_fill}" class="ascii">
+<rect x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="{panel_fill}" stroke="{panel_stroke}" stroke-width="1.5"/>
+<image href="{portrait_href}" xlink:href="{portrait_href}" x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" preserveAspectRatio="xMidYMin slice" clip-path="url(#portrait_clip)" opacity="0.18"/>
+<rect x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="url(#portrait_shade)" pointer-events="none"/>
+<text x="{ASCII_X}" y="{ASCII_Y}" fill="{ascii_fill}" class="ascii">
 {ascii_block}
 </text>
 <text x="390" y="28" fill="#c9d1d9">

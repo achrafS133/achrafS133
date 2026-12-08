@@ -11,6 +11,8 @@ I build reliable data platforms and intelligent systems that ship.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
@@ -49,6 +51,13 @@ I build reliable data platforms and intelligent systems that ship.
 **Languages** · Python · SQL · TypeScript · Java  
 **Data Platforms** · Databricks · Delta Lake · Airflow · Kafka · Fabric · PostgreSQL · BigQuery  
 **AI / ML** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Power BI · Docker
+
+---
+
+## Contact
+
+[![Instagram](https://img.shields.io/badge/@0__ash__raf__0-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
+[![Email](https://img.shields.io/badge/achraf.errahouti.dev@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
 
 ---
 

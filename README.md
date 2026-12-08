@@ -1,25 +1,18 @@
 <div align="center">
 
-<img src="assets/banner.jpg" alt="Achraf ER-RAHOUTI — Data Engineer and Applied AI/ML" width="100%" />
+<img src="assets/banner.png" width="100%" alt="Achraf ER-RAHOUTI — Data Engineer &amp; AI/ML" />
 
-<a href="assets/portrait-animated.mp4" title="Animated portrait">
-  <img src="assets/portrait.jpg" alt="ER-RAHOUTI Achraf" width="180" style="border-radius: 50%; border: 4px solid #0d1117; margin: 16px 0;" />
-</a>
-
-<sub>Click portrait for animated intro · <a href="assets/profile.jpg">CV photo</a></sub>
+<img src="assets/portrait.png" width="180" style="border-radius: 50%; border: 4px solid #0d1117; margin: 12px 0;" alt="ER-RAHOUTI Achraf" />
 
 # ER-RAHOUTI Achraf
 
 **Data Engineer · Software Developer · Full-Stack · Applied AI/ML**  
-Computer Science graduate · Morocco
+Morocco · CS Graduate
 
-Building reliable data platforms, production APIs, and applied ML systems.  
-I ship, document, and iterate in the open.
+Building production data platforms, real-time systems, and applied ML.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti@example.com)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">

@@ -15,13 +15,26 @@
 
 ### Live profile engine
 
+<table>
+<tr>
+<td align="center" valign="top">
+
+<img src="assets/ai-stack-engine.jpg" width="340" alt="AI stack — developer portfolio artwork" />
+
+</td>
+<td align="center" valign="top">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
-  <img alt="Neofetch engine — AI stack art and live GitHub metrics" src="dark_mode.svg" width="920">
+  <img alt="Neofetch stats — live GitHub metrics" src="dark_mode.svg" width="640">
 </picture>
 
-<sub>Terminal-style stats · AI stack artwork · auto-refreshed via GitHub Actions</sub>
+</td>
+</tr>
+</table>
+
+<sub>Left: AI stack art · Right: terminal stats (GitHub Actions)</sub>
 
 </div>
 

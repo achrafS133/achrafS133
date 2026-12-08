@@ -7,40 +7,17 @@
 .delColor {fill: #f85149;}
 .cc {fill: #8c959f;}
 text, tspan {white-space: pre;}
-.ascii {font-size: 13.5px; letter-spacing: -0.5px;}
 </style>
 <defs>
-<clipPath id="portrait_clip">
-<rect x="20" y="24" width="348" height="434" rx="14"/>
+<clipPath id="engine_art_clip">
+<rect x="20" y="26" width="348" height="528" rx="14"/>
 </clipPath>
-<linearGradient id="portrait_shade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#f6f8fa" stop-opacity="0"/>
-<stop offset="100%" stop-color="#f6f8fa" stop-opacity="0.35"/>
-</linearGradient>
 </defs>
 <rect width="985px" height="580px" fill="#ffffff" rx="15"/>
-<rect x="20" y="24" width="348" height="434" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-<image href="assets/portrait.png" xlink:href="assets/portrait.png" x="20" y="24" width="348" height="434" preserveAspectRatio="xMidYMin slice" clip-path="url(#portrait_clip)" opacity="0.18"/>
-<rect x="20" y="24" width="348" height="434" rx="14" fill="url(#portrait_shade)" pointer-events="none"/>
-<text x="28" y="36" fill="#24292f" class="ascii">
-<tspan x="28" y="36">             'fYO#*kMdt</tspan>
-<tspan x="28" y="51">            .w$$$$$$$$$b</tspan>
-<tspan x="28" y="66">            w8M&amp;a#@@$$B$}</tspan>
-<tspan x="28" y="81">           x$8a0o&amp;@$%kqd!</tspan>
-<tspan x="28" y="96">         hbW@$B&amp;B@%@*Jdm</tspan>
-<tspan x="28" y="111">         0$#$@$$$MW$$$$c .</tspan>
-<tspan x="28" y="126">          }a$@B%&amp;*&amp;W%@Bl</tspan>
-<tspan x="28" y="141">           k@$@WpdhZa$1 .</tspan>
-<tspan x="28" y="156">          'W%#8@$MM&amp;b?</tspan>
-<tspan x="28" y="171">          z$@&amp;wuXJY#_</tspan>
-<tspan x="28" y="186">          {$B$$$W#a@|</tspan>
-<tspan x="28" y="201">           Y$BWaMh#$|</tspan>
-<tspan x="28" y="216">            k$z ".m@c</tspan>
-<tspan x="28" y="231">            i@$m" k$O</tspan>
-<tspan x="28" y="246">             u$#  I%b</tspan>
-<tspan x="28" y="261">              #Q ! n#</tspan>
-<tspan x="28" y="276">              ]Q.l`I*</tspan>
-</text>
+<rect x="20" y="26" width="348" height="528" rx="14" fill="#f6f8fa"/>
+<image href="assets/ai-stack-engine.jpg" xlink:href="assets/ai-stack-engine.jpg" x="20" y="26" width="348" height="528" preserveAspectRatio="xMidYMid slice" clip-path="url(#engine_art_clip)"/>
+<rect x="20" y="26" width="348" height="528" rx="14" fill="none" stroke="#0969da" stroke-width="2" opacity="0.85"/>
+<rect x="20" y="26" width="348" height="528" rx="14" fill="none" stroke="#d0d7de" stroke-width="1"/>
 <text x="390" y="28" fill="#c9d1d9">
 
 <tspan x="390" y="28">achraf@portfolio</tspan> ———————————————————————————————————————————

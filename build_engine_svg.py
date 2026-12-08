@@ -1,4 +1,4 @@
-"""Build neofetch-style dark_mode.svg / light_mode.svg with ASCII portrait."""
+"""Build neofetch-style dark_mode.svg / light_mode.svg (AI stack art + live stats)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -17,7 +17,9 @@ ASCII_COLS = 32
 ASCII_ROWS = 28
 ASCII_X, ASCII_Y = 28, 36
 ASCII_DY = 15
-PANEL_W, PANEL_H = 348, 434
+ENGINE_ART = ROOT / "assets" / "ai-stack-engine.jpg"
+PANEL_W, PANEL_H = 348, 528
+PANEL_X, PANEL_Y = 20, 26
 SVG_HEIGHT = 580
 
 
@@ -130,9 +132,12 @@ def svg(theme: str) -> str:
         key, value = "#953800", "#0550ae"
         cc = "#8c959f"
 
-    ascii_lines = portrait_ascii()
-    ascii_block = ascii_tspans(ascii_lines)
-    portrait_href = "assets/portrait.png"
+    art_href = (
+        "assets/ai-stack-engine.jpg"
+        if ENGINE_ART.exists()
+        else "assets/portrait.png"
+    )
+    accent = "#22d3ee" if theme == "dark" else "#0969da"
 
     return f"""<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Consolas, 'Courier New', monospace" width="985px" height="{SVG_HEIGHT}px" font-size="15px">
@@ -143,24 +148,17 @@ def svg(theme: str) -> str:
 .delColor {{fill: #f85149;}}
 .cc {{fill: {cc};}}
 text, tspan {{white-space: pre;}}
-.ascii {{font-size: 13.5px; letter-spacing: -0.5px;}}
 </style>
 <defs>
-<clipPath id="portrait_clip">
-<rect x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" rx="14"/>
+<clipPath id="engine_art_clip">
+<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14"/>
 </clipPath>
-<linearGradient id="portrait_shade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="{panel_fill}" stop-opacity="0"/>
-<stop offset="100%" stop-color="{panel_fill}" stop-opacity="0.35"/>
-</linearGradient>
 </defs>
 <rect width="985px" height="{SVG_HEIGHT}px" fill="{bg}" rx="15"/>
-<rect x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="{panel_fill}" stroke="{panel_stroke}" stroke-width="1.5"/>
-<image href="{portrait_href}" xlink:href="{portrait_href}" x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" preserveAspectRatio="xMidYMin slice" clip-path="url(#portrait_clip)" opacity="0.18"/>
-<rect x="20" y="24" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="url(#portrait_shade)" pointer-events="none"/>
-<text x="{ASCII_X}" y="{ASCII_Y}" fill="{ascii_fill}" class="ascii">
-{ascii_block}
-</text>
+<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="{panel_fill}"/>
+<image href="{art_href}" xlink:href="{art_href}" x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#engine_art_clip)"/>
+<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="none" stroke="{accent}" stroke-width="2" opacity="0.85"/>
+<rect x="{PANEL_X}" y="{PANEL_Y}" width="{PANEL_W}" height="{PANEL_H}" rx="14" fill="none" stroke="{panel_stroke}" stroke-width="1"/>
 <text x="390" y="28" fill="#c9d1d9">
 {STATS_BLOCK}
 </text>

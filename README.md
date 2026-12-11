@@ -55,9 +55,11 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 <table>
 <tr>
-<td align="center" valign="top">
+<td align="center" valign="top" width="480">
 
 <img src="assets/ai-stack-engine.jpg" width="480" height="580" alt="AI stack — developer portfolio artwork" />
+
+<img src="assets/toolbox-stickers.jpg" width="480" alt="Tools &amp; stacks — open source, data, AI and dev culture" />
 
 </td>
 <td align="center" valign="top">
@@ -73,10 +75,6 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 </table>
 
 <sub>Live GitHub metrics · refreshed via Actions</sub>
-
-### Toolbox
-
-<img src="assets/toolbox-stickers.jpg" width="92%" alt="Tools &amp; stacks I work with — open source, data, AI and dev culture" />
 
 </div>
 

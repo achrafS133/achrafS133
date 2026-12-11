@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 from data_stack_footer import compose_purple_band_logos
+from dedupe_portrait import dedupe_portrait
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "assets" / "ai-stack-engine.jpg"
@@ -26,6 +27,7 @@ def fit_width(im: Image.Image, tw: int) -> tuple[Image.Image, int]:
 def main() -> None:
     src = ORIG if ORIG.exists() else SRC
     im = Image.open(src).convert("RGB")
+    im = dedupe_portrait(im)
     if src == ORIG:
         from galaxy_background import brick_mask, make_galaxy
 

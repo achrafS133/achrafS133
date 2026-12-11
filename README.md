@@ -57,7 +57,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 <tr>
 <td align="center" valign="top" width="480">
 
-<img src="assets/engine-left-panel.jpg" width="480" height="640" alt="Full AI stack portrait with Databricks, Power BI, and Salesforce on the lower band" />
+<img src="assets/engine-left-panel.jpg" width="480" height="640" alt="AI stack engine — data and GenAI toolbox portrait" />
 
 </td>
 <td align="center" valign="top">

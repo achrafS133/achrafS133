@@ -1,27 +1,26 @@
-"""Single left engine card: AI-stack portrait + data-tool stickers, clipped at bottom."""
+"""Left engine card — full AI-stack portrait (no mid-torso crop) + data logos on purple band."""
 from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageFilter
 
-from data_stack_footer import compose_data_stickers
+from data_stack_footer import compose_purple_band_logos
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "assets" / "ai-stack-engine.jpg"
 ORIG = ROOT / "assets" / "ai-stack-engine-orig.jpg"
 OUT = ROOT / "assets" / "engine-left-panel.jpg"
-DISPLAY_W, DISPLAY_H = 480, 620
+DISPLAY_W = 480
 
 
-def cover_top_crop(im: Image.Image, tw: int, th: int, zoom: float = 1.04) -> Image.Image:
-    """Cover frame; top-aligned so the lower area can host data-stack stickers."""
+def fit_width(im: Image.Image, tw: int) -> tuple[Image.Image, int]:
+    """Scale to panel width; keep full height so suit tools stay visible (like source art)."""
     sw, sh = im.size
-    scale = max(tw / sw, th / sh) * zoom
-    nw, nh = int(sw * scale), int(sh * scale)
-    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
-    left = max(0, (nw - tw) // 2)
-    return im.crop((left, 0, left + tw, th))
+    scale = tw / sw
+    nh = int(round(sh * scale))
+    return im.resize((tw, nh), Image.Resampling.LANCZOS), nh
 
 
 def main() -> None:
@@ -29,7 +28,6 @@ def main() -> None:
     im = Image.open(src).convert("RGB")
     if src == ORIG:
         from galaxy_background import brick_mask, make_galaxy
-        import numpy as np
 
         arr = np.array(im)
         mask = brick_mask(arr)
@@ -38,13 +36,15 @@ def main() -> None:
         out[mask] = galaxy[mask]
         im = Image.fromarray(out)
 
-    tw, th = DISPLAY_W * 2, DISPLAY_H * 2
-    panel = cover_top_crop(im, tw, th)
-    panel = compose_data_stickers(panel, tw, th)
-    panel = panel.filter(ImageFilter.UnsharpMask(radius=0.9, percent=30, threshold=3))
+    tw = DISPLAY_W * 2
+    panel, _nh = fit_width(im, tw)
+    th = panel.height
+    panel = compose_purple_band_logos(panel, tw, th)
+    panel = panel.filter(ImageFilter.UnsharpMask(radius=0.9, percent=28, threshold=3))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     panel.save(OUT, quality=93, optimize=True)
-    print(f"Wrote {OUT} ({tw}x{th}) display {DISPLAY_W}x{DISPLAY_H}")
+    display_h = th // 2
+    print(f"Wrote {OUT} ({tw}x{th}) display {DISPLAY_W}x{display_h}")
 
 
 if __name__ == "__main__":

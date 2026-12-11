@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="Consolas, 'Courier New', monospace" width="640px" height="620px" font-size="15px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Consolas, 'Courier New', monospace" width="640px" height="640px" font-size="15px">
 <style>
 .key {fill: #953800;}
 .value {fill: #0550ae;}
@@ -9,7 +9,7 @@
 .cc {fill: #8c959f;}
 text, tspan {white-space: pre;}
 </style>
-<rect width="640px" height="620px" fill="#ffffff" rx="15"/>
+<rect width="640px" height="640px" fill="#ffffff" rx="15"/>
 <text x="20" y="28" fill="#24292f">
 
 <tspan x="20" y="28" class="value">achraf@portfolio</tspan><tspan class="cc"> ~ $ </tspan><tspan class="key">neofetch</tspan><tspan class="cc"> ——————————————————————</tspan>

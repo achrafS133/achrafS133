@@ -57,7 +57,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 <tr>
 <td align="center" valign="top" width="480">
 
-<img src="assets/engine-left-panel.jpg" width="480" height="580" alt="AI stack portrait and toolbox — developer engine" />
+<img src="assets/engine-left-panel.jpg" width="480" height="620" alt="AI stack portrait with data &amp; analytics tool stickers at the bottom edge" />
 
 </td>
 <td align="center" valign="top">
@@ -65,7 +65,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
-  <img alt="Neofetch stats — live GitHub metrics" src="dark_mode.svg" width="640" height="580">
+  <img alt="Neofetch stats — live GitHub metrics" src="dark_mode.svg" width="640" height="620">
 </picture>
 
 </td>

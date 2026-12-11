@@ -57,9 +57,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 <tr>
 <td align="center" valign="top" width="480">
 
-<img src="assets/ai-stack-engine.jpg" width="480" height="580" alt="AI stack — developer portfolio artwork" />
-
-<img src="assets/toolbox-stickers.jpg" width="480" alt="Tools &amp; stacks — open source, data, AI and dev culture" />
+<img src="assets/engine-left-panel.jpg" width="480" height="580" alt="AI stack portrait and toolbox — developer engine" />
 
 </td>
 <td align="center" valign="top">

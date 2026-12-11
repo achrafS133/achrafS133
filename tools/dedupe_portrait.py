@@ -7,13 +7,13 @@ from PIL import Image, ImageFilter
 # (dest_box, sample_box) — remove the *second* copy, keep the hero placement above
 PATCHES: list[tuple[tuple[int, int, int, int], tuple[int, int, int, int]]] = [
     # Second PostgreSQL (left lapel)
-    ((108, 748, 212, 852), (548, 598, 652, 702)),
+    ((82, 722, 228, 878), (548, 598, 652, 702)),
     # Second OpenAI (lower tie)
-    ((328, 872, 432, 976), (548, 598, 652, 702)),
-    # Second Llama / Meta sticker (tie, right)
-    ((508, 808, 608, 908), (548, 598, 652, 702)),
-    # Extra small Hugging Face pup on suit (right)
-    ((618, 778, 698, 858), (548, 598, 652, 702)),
+    ((300, 848, 448, 1000), (548, 598, 652, 702)),
+    # Second Llama / Meta sticker (tie area)
+    ((478, 788, 628, 938), (548, 598, 652, 702)),
+    # Small repeat Hugging Face on right suit
+    ((600, 752, 718, 872), (548, 598, 652, 702)),
 ]
 
 

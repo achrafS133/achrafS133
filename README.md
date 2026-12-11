@@ -83,7 +83,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 <div align="center">
 
 <img height="300" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=achrafS133&theme=github_dark" alt="GitHub profile summary" />
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=achrafS133&theme=github_dark" alt="Repos per language" />
+<img height="250" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=achrafS133&theme=github_dark" alt="Repos per language" />
 <img height="180" src="https://streak-stats.demolab.com/?user=achrafS133&theme=tokyonight&hide_border=true&background=0D1117&ring=FFA657&fire=FFA657&currStreakLabel=A5D6FF" alt="Contribution streak" />
 
 </div>

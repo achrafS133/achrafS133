@@ -55,17 +55,17 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 <table>
 <tr>
-<td align="center" valign="middle" width="340">
+<td align="center" valign="top">
 
-<img src="assets/ai-stack-engine.jpg" width="340" height="309" alt="AI stack — developer portfolio artwork" />
+<img src="assets/ai-stack-engine.jpg" width="435" height="580" alt="AI stack — developer portfolio artwork" />
 
 </td>
-<td align="center" valign="middle" width="640">
+<td align="center" valign="top">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="light_mode.svg">
-  <img alt="Neofetch stats — live GitHub metrics" src="dark_mode.svg" width="640" height="580">
+  <img alt="Neofetch stats — live GitHub metrics" src="dark_mode.svg" width="600" height="580">
 </picture>
 
 </td>

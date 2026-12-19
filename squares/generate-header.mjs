@@ -12,6 +12,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const OUT_DARK = path.join(ROOT, "assets", "header-hero-dark.svg");
 const OUT_LIGHT = path.join(ROOT, "assets", "header-hero-light.svg");
+const OUT_DARK_PNG = path.join(ROOT, "assets", "header-hero-dark.png");
+const OUT_LIGHT_PNG = path.join(ROOT, "assets", "header-hero-light.png");
 const PHOTO_LOCAL = path.join(ROOT, "assets", "achraf_github.jpg");
 const AVATAR_URL = "https://avatars.githubusercontent.com/u/150291453?v=4";
 
@@ -201,12 +203,14 @@ async function main() {
   const light = buildSvg(themes.light, levels);
   await fs.writeFile(OUT_DARK, dark.svg, "utf8");
   await fs.writeFile(OUT_LIGHT, light.svg, "utf8");
+  await sharp(Buffer.from(dark.svg)).png().toFile(OUT_DARK_PNG);
+  await sharp(Buffer.from(light.svg)).png().toFile(OUT_LIGHT_PNG);
   await fs.writeFile(
     path.join(ROOT, "assets", "header-hero-size.json"),
     JSON.stringify({ width: dark.w, height: dark.h }, null, 2),
     "utf8",
   );
-  console.log("Wrote headers", dark.w, "x", dark.h);
+  console.log("Wrote headers", dark.w, "x", dark.h, "+ PNG");
 }
 
 main().catch((e) => {

@@ -1,10 +1,6 @@
 ﻿<div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-hero-light.svg">
-  <img src="assets/header-hero-dark.svg" width="100%" alt="ACHRAF — contribution-square header">
-</picture>
+<img src="assets/header-hero-dark.png" width="801" height="299" alt="ACHRAF — contribution-square header">
 
 **ER-RAHOUTI Achraf** · Morocco
 
@@ -120,20 +116,14 @@ Public stats recruiters see at a glance — live from GitHub.
 <td valign="top"><strong>Profile</strong></td>
 <td valign="top">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10&amp;card_width=420">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=default&amp;hide_border=true&amp;border_radius=10&amp;card_width=420">
-  <img src="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10&amp;card_width=420" width="100%" height="195" alt="GitHub stats">
-</picture>
+<a href="https://github.com/achrafS133">
+<img src="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10" width="420" height="195" alt="GitHub stats">
+</a>
 
 </td>
 <td valign="top">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10&amp;card_width=380">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=default&amp;hide_border=true&amp;border_radius=10&amp;card_width=380">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10&amp;card_width=380" width="100%" height="195" alt="Top languages">
-</picture>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10" width="380" height="195" alt="Top languages">
 
 </td>
 </tr>
@@ -141,11 +131,7 @@ Public stats recruiters see at a glance — live from GitHub.
 <td valign="top"><strong>Streak</strong></td>
 <td valign="top" colspan="2">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3&amp;width=820">
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=default&amp;hide_border=true&amp;width=820">
-  <img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3&amp;width=820" width="100%" height="180" alt="Contribution streak">
-</picture>
+<img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3&amp;width=820" width="820" height="180" alt="Contribution streak">
 
 </td>
 </tr>
@@ -155,11 +141,19 @@ Public stats recruiters see at a glance — live from GitHub.
 
 ## Contact
 
-<div align="center">
+<table width="100%">
+<tr>
+<td align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-achrafS133-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
+[![GitHub](https://img.shields.io/badge/GitHub-@achrafS133-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Achraf_El_Rahouti-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
 [![X](https://img.shields.io/badge/X-@zchdev47-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/zchdev47)
-[![Gmail](https://img.shields.io/badge/Gmail-Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
 
-</div>
+<br /><br />
+
+[![Gmail](https://img.shields.io/badge/Email-achraf.errahouti.dev@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
+[![Instagram](https://img.shields.io/badge/Instagram-@0_ash_raf_0-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
+
+</td>
+</tr>
+</table>

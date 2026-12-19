@@ -14,7 +14,8 @@ import { profile } from "./profile.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "cards");
-const PORTRAIT = path.join(ROOT, "assets", "portrait.jpg");
+const ICON_BASE = "https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png";
+const iconCache = new Map();
 
 const CELL = 10;
 const GAP = 2;
@@ -59,10 +60,31 @@ function groupLoop(id, begin, dur = "0.35s") {
 <animateTransform attributeName="transform" type="translate" values="0 6;0 0;0 0;0 -4;0 6" keyTimes="0;0.08;0.72;0.88;1" dur="${CYCLE}" begin="${begin}" repeatCount="indefinite"/>`;
 }
 
+async function stackIconDataUri(slug) {
+  if (!slug) return null;
+  if (iconCache.has(slug)) return iconCache.get(slug);
+  try {
+    const res = await fetch(`${ICON_BASE}/${slug}.png`, {
+      headers: { "User-Agent": "achraf-squares-readme/1.0" },
+    });
+    if (!res.ok) return null;
+    const b64 = Buffer.from(await res.arrayBuffer()).toString("base64");
+    const uri = `data:image/png;base64,${b64}`;
+    iconCache.set(slug, uri);
+    return uri;
+  } catch {
+    return null;
+  }
+}
+
 async function photoGrid() {
   const size = 40;
   try {
-    const { data, info } = await sharp(PORTRAIT)
+    const res = await fetch(profile.avatarUrl, {
+      headers: { "User-Agent": "achraf-squares-readme/1.0" },
+    });
+    const buf = Buffer.from(await res.arrayBuffer());
+    const { data, info } = await sharp(buf)
       .resize(size, size, { fit: "cover" })
       .raw()
       .toBuffer({ resolveWithObject: true });
@@ -133,15 +155,17 @@ function buildHeader(theme, photoLevels) {
   const inner = `<g id="hdr">${groupLoop("hdr", "0s")}
 <text class="lbl" x="24" y="18">achrafS133 · header</text>
 ${rects}
-<text class="txt" x="${ox}" y="${oy + rows * STEP + 20}">ER-RAHOUTI ${esc(profile.name)}</text>
+<text class="txt" x="${ox}" y="${oy + rows * STEP + 18}">${esc(profile.fullName)}</text>
+<text class="lbl" x="${ox}" y="${oy + rows * STEP + 38}">${esc(profile.title)}</text>
+<text class="lbl" x="${ox}" y="${oy + rows * STEP + 56}">${esc(profile.location)}</text>
 </g>`;
   return wrapSvg(theme, w, h, inner, "Header card");
 }
 
 function buildAbout(theme) {
   const w = 720;
-  const h = 200;
   const lines = profile.about;
+  const h = 48 + lines.length * 28 + 20;
   let y = 44;
   const commitSvg = lines
     .map((msg, i) => {
@@ -174,25 +198,37 @@ ${commitSvg}
   return wrapSvg(theme, w, h, inner, "About git log card");
 }
 
-function buildStack(theme) {
+async function buildStack(theme) {
   const w = 720;
-  const h = 140;
+  const h = 220;
   const items = profile.stack;
+  const cols = 8;
+  const bw = 78;
+  const bh = 78;
   let blocks = "";
-  items.forEach((t, i) => {
-    const x = 20 + i * 82;
-    blocks += `<g transform="translate(${x},36)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1;0.18;0.75;0.9;1" dur="${CYCLE}" begin="${0.4 + i * 0.35}s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="scale" additive="sum" values="0.6 1;1 1;1 1;0.6 1" keyTimes="0;0.18;0.75;1" dur="${CYCLE}" begin="${0.4 + i * 0.35}s" repeatCount="indefinite"/>
-      <rect width="64" height="64" rx="8" fill="${t.color}"/>
-      <text x="32" y="38" text-anchor="middle" font="700 11px monospace" fill="#fff">${esc(t.label.slice(0, 8))}</text>
+  for (let i = 0; i < items.length; i++) {
+    const t = items[i];
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = 16 + col * (bw + 6);
+    const y = 36 + row * (bh + 10);
+    const iconUri = await stackIconDataUri(t.icon);
+    const iconImg = iconUri
+      ? `<image href="${iconUri}" x="21" y="14" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>`
+      : `<text x="39" y="42" text-anchor="middle" font="700 13px monospace" fill="#fff">${esc(t.label.slice(0, 2))}</text>`;
+    blocks += `<g transform="translate(${x},${y})" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.08;0.16;0.76;0.9;1" dur="${CYCLE}" begin="${0.25 + i * 0.12}s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" additive="sum" values="0.55 1;1 1;1 1;0.55 1" keyTimes="0;0.16;0.76;1" dur="${CYCLE}" begin="${0.25 + i * 0.12}s" repeatCount="indefinite"/>
+      <rect width="${bw}" height="${bh}" rx="10" fill="${t.color}" opacity="0.95"/>
+      ${iconImg}
+      <text x="39" y="68" text-anchor="middle" font="600 9px monospace" fill="#fff">${esc(t.label)}</text>
     </g>`;
-  });
+  }
   return wrapSvg(
     theme,
     w,
     h,
-    `<g>${groupLoop("st", "0s")}<text class="lbl" x="20" y="18">stack</text>${blocks}</g>`,
+    `<g>${groupLoop("st", "0s")}<text class="lbl" x="20" y="18">stack · data &amp; ai</text>${blocks}</g>`,
     "Stack card",
   );
 }
@@ -269,26 +305,30 @@ function buildLanguages(theme, languages) {
   );
 }
 
-function longestStreakDays(weeks) {
+function longestStreakRange(weeks) {
   const days = weeks.flatMap((w) => w.contributionDays);
-  let best = [];
-  let cur = [];
-  for (const d of days) {
-    if (d.contributionCount > 0) {
-      cur.push(1);
+  let bestLen = 0;
+  let bestEnd = 0;
+  let cur = 0;
+  for (let i = 0; i < days.length; i++) {
+    if ((days[i]?.contributionCount ?? 0) > 0) {
+      cur++;
+      if (cur >= bestLen) {
+        bestLen = cur;
+        bestEnd = i;
+      }
     } else {
-      if (cur.length > best.length) best = [...cur];
-      cur = [];
+      cur = 0;
     }
   }
-  if (cur.length > best.length) best = cur;
-  return best.length || 14;
+  if (!bestLen) bestLen = 14;
+  return { start: bestEnd - bestLen + 1, len: bestLen };
 }
 
 function buildStreak(theme, weeks) {
   const w = 720;
   const h = 140;
-  const streakLen = longestStreakDays(weeks);
+  const { start: streakStart, len: streakLen } = longestStreakRange(weeks);
   let rects = "";
   let di = 0;
   for (let wi = 0; wi < weeks.length && wi < 53; wi++) {
@@ -297,7 +337,7 @@ function buildStreak(theme, weeks) {
       const lv = levelFromCount(day?.contributionCount ?? 0);
       const x = 20 + wi * (CELL - 2);
       const y = 36 + d * (CELL - 2);
-      const highlight = di < streakLen && lv > 0;
+      const highlight = di >= streakStart && di <= streakStart + streakLen - 1 && lv > 0;
       rects += `<rect x="${x}" y="${y}" width="7" height="7" rx="1" fill="${theme.levels[lv]}" opacity="0.35">
         <animate attributeName="opacity" values="0.2;${highlight ? 1 : 0.5};${highlight ? 1 : 0.35};0.2" keyTimes="0;0.25;0.75;1" dur="${CYCLE}" begin="${di * 0.02}s" repeatCount="indefinite"/>
         <animate attributeName="fill" values="${theme.levels[lv]};${highlight ? theme.accent : theme.levels[lv]}" dur="0.2s" begin="${di * 0.02}s" repeatCount="indefinite" fill="freeze"/>
@@ -411,9 +451,11 @@ function buildReadme() {
 
 <div align="center">
 
-# ER-RAHOUTI Achraf
+# ${profile.fullName}
 
-**Data & AI Engineer** · achrafS133 · Morocco
+**${profile.title}** · ${profile.location}
+
+${esc(profile.bio)}
 
 ${cardPicture("links", "Contact links", 100)}
 
@@ -432,7 +474,7 @@ ${cardPicture("header", "Photo grid and name animation", 200)}
 ## About
 
 <div align="center">
-${cardPicture("about", "Git log about section", 200)}
+${cardPicture("about", "Git log about section", 48 + profile.about.length * 28 + 20)}
 </div>
 
 ---
@@ -440,7 +482,7 @@ ${cardPicture("about", "Git log about section", 200)}
 ## Stack
 
 <div align="center">
-${cardPicture("stack", "Technology stack blocks", 140)}
+${cardPicture("stack", "Technology stack blocks", 220)}
 </div>
 
 ---
@@ -497,7 +539,7 @@ async function main() {
   const builders = {
     header: (t) => buildHeader(t, photoLevels),
     about: buildAbout,
-    stack: buildStack,
+    stack: (t) => buildStack(t),
     stats: (t) => buildStats(t, gh.stats),
     languages: (t) => buildLanguages(t, gh.languages),
     streak: (t) => buildStreak(t, gh.weeks),
@@ -511,7 +553,7 @@ async function main() {
     const dir = path.join(OUT, mode);
     await fs.mkdir(dir, { recursive: true });
     for (const [name, fn] of Object.entries(builders)) {
-      const svg = fn(theme);
+      const svg = await fn(theme);
       await fs.writeFile(path.join(dir, `${name}.svg`), svg, "utf8");
       console.log(`wrote cards/${mode}/${name}.svg`);
     }

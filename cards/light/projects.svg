@@ -13,15 +13,15 @@
           <rect x="20" y="36" width="320" height="72" rx="10" fill="#ffffff" stroke="#d0d7de"/>
           <rect x="28" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="40" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="52" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="64" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="76" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="88" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="100" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="112" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/>
           <text class="txt" x="32" y="72">SECOND_BRAIN</text>
-          <text class="lbl" x="32" y="92">CogOS · multi-agent knowledge graph</text>
+          <text class="lbl" x="32" y="92">CogOS · multi-agent + Graph-RAG</text>
         </g>
-      </a><a href="https://github.com/achrafS133/openaudit-hns-" target="_blank" rel="noopener">
+      </a><a href="https://github.com/achrafS133/AgroGuard" target="_blank" rel="noopener">
         <g opacity="0">
           <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.15;0.75;0.9;1" dur="16s" begin="0.95s" repeatCount="indefinite"/>
           <rect x="360" y="36" width="320" height="72" rx="10" fill="#ffffff" stroke="#d0d7de"/>
           <rect x="368" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="380" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="392" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="404" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="416" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="428" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="440" y="44" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="452" y="44" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/>
-          <text class="txt" x="372" y="72">OpenAudit-HNS</text>
-          <text class="lbl" x="372" y="92">Shift risk · precision@10 ≈ 0.98</text>
+          <text class="txt" x="372" y="72">AgroGuard</text>
+          <text class="lbl" x="372" y="92">Lakehouse + forecasting · Databricks</text>
         </g>
       </a><a href="https://github.com/achrafS133/FinanceETLHub" target="_blank" rel="noopener">
         <g opacity="0">
@@ -29,15 +29,15 @@
           <rect x="20" y="124" width="320" height="72" rx="10" fill="#ffffff" stroke="#d0d7de"/>
           <rect x="28" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="40" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="52" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="64" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="76" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="88" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="100" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="112" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/>
           <text class="txt" x="32" y="160">FinanceETLHub</text>
-          <text class="lbl" x="32" y="180">Finance lakehouse · Airflow</text>
+          <text class="lbl" x="32" y="180">Fabric / Power BI / governed ETL</text>
         </g>
-      </a><a href="https://github.com/achrafS133/AgroGuard" target="_blank" rel="noopener">
+      </a><a href="https://github.com/achrafS133/openaudit-hns-" target="_blank" rel="noopener">
         <g opacity="0">
           <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.15;0.75;0.9;1" dur="16s" begin="1.85s" repeatCount="indefinite"/>
           <rect x="360" y="124" width="320" height="72" rx="10" fill="#ffffff" stroke="#d0d7de"/>
           <rect x="368" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="380" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="392" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="404" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="416" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="428" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/><rect x="440" y="132" width="8" height="8" rx="1" fill="#30a14e" opacity="0.9"/><rect x="452" y="132" width="8" height="8" rx="1" fill="#216e39" opacity="0.9"/>
-          <text class="txt" x="372" y="160">AgroGuard</text>
-          <text class="lbl" x="372" y="180">Market analytics · Databricks</text>
+          <text class="txt" x="372" y="160">openaudit-hns-</text>
+          <text class="lbl" x="372" y="180">Agents + HITL · energy audit</text>
         </g>
       </a></g>
 </svg>

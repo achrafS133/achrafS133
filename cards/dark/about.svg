@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="About git log card">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" aria-label="About git log card">
 <style>
   .lbl { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
   .txt { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
 </style>
 <rect width="100%" height="100%" rx="12" fill="#0d1117"/>
-<rect x="1" y="1" width="718" height="198" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="1" y="1" width="718" height="234" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.72;0.88;1" dur="16s" begin="0.2s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="translate" values="0 6;0 0;0 0;0 -4;0 6" keyTimes="0;0.08;0.72;0.88;1" dur="16s" begin="0.2s" repeatCount="indefinite"/>
 <text class="lbl" x="24" y="18">git log --oneline</text>
-<line x1="48" y1="40" x2="48" y2="152" stroke="#30363d" stroke-width="3" stroke-linecap="round"
-  stroke-dasharray="112" stroke-dashoffset="112">
-  <animate attributeName="stroke-dashoffset" values="112;0;0;112" keyTimes="0;0.2;0.78;1" dur="16s" repeatCount="indefinite"/>
+<line x1="48" y1="40" x2="48" y2="208" stroke="#30363d" stroke-width="3" stroke-linecap="round"
+  stroke-dasharray="168" stroke-dashoffset="168">
+  <animate attributeName="stroke-dashoffset" values="168;0;0;168" keyTimes="0;0.2;0.78;1" dur="16s" repeatCount="indefinite"/>
 </line>
 <circle cx="48" cy="40" r="5" fill="#39d353" opacity="0">
       <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="0.55s" repeatCount="indefinite"/>
@@ -21,22 +21,34 @@
       <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="2.25s" repeatCount="indefinite"/>
     </circle><circle cx="48" cy="124" r="5" fill="#39d353" opacity="0">
       <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="3.0999999999999996s" repeatCount="indefinite"/>
+    </circle><circle cx="48" cy="152" r="5" fill="#39d353" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="3.95s" repeatCount="indefinite"/>
+    </circle><circle cx="48" cy="180" r="5" fill="#39d353" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="4.8s" repeatCount="indefinite"/>
     </circle>
 <text class="txt" x="88" y="44" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="0.6s" repeatCount="indefinite"/>
-        feat: ship lakehouse pipelines on Azure &amp; Fabric
+        feat(profile): lakehouse + agent systems — measurable &amp; shipped
       </text>
 <text class="txt" x="88" y="72" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="1.5s" repeatCount="indefinite"/>
-        feat: production GenAI — LangGraph, RAG, tool-use
+        feat(data): Kafka · Fabric · Databricks · Delta Lake
       </text>
 <text class="txt" x="88" y="100" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="2.4s" repeatCount="indefinite"/>
-        chore: govern data with Delta, Airflow, Kafka
+        feat(ml): applied ML pipelines with real evaluation KPIs
       </text>
 <text class="txt" x="88" y="128" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="3.3000000000000003s" repeatCount="indefinite"/>
-        docs: Morocco · Data &amp; AI Engineer
+        feat(genai): multi-agent orchestration · RAG · tool-use
+      </text>
+<text class="txt" x="88" y="156" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="4.2s" repeatCount="indefinite"/>
+        docs: governed ETL · auditable GenAI in production
+      </text>
+<text class="txt" x="88" y="184" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="5.1s" repeatCount="indefinite"/>
+        chore: Morocco · open-source on github.com/achrafS133
       </text>
 </g>
 </svg>

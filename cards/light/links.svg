@@ -14,7 +14,7 @@
         <rect x="22" y="42" width="6" height="6" rx="1" fill="#40c463"/><rect x="36" y="42" width="6" height="6" rx="1" fill="#30a14e"/><rect x="50" y="42" width="6" height="6" rx="1" fill="#216e39"/><rect x="64" y="42" width="6" height="6" rx="1" fill="#40c463"/><rect x="78" y="42" width="6" height="6" rx="1" fill="#30a14e"/><rect x="92" y="42" width="6" height="6" rx="1" fill="#216e39"/><rect x="106" y="42" width="6" height="6" rx="1" fill="#40c463"/><rect x="120" y="42" width="6" height="6" rx="1" fill="#30a14e"/><rect x="134" y="42" width="6" height="6" rx="1" fill="#216e39"/><rect x="148" y="42" width="6" height="6" rx="1" fill="#40c463"/>
         <text class="txt" x="94" y="62" text-anchor="middle">GitHub</text>
       </g>
-    </a><a href="https://www.linkedin.com/in/achraf-errahouti-13b819359/">
+    </a><a href="https://www.linkedin.com/in/achraf-errahouti/">
       <g opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.78;0.92;1" dur="16s" begin="0.55s" repeatCount="indefinite"/>
         <rect x="188" y="36" width="156" height="40" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="2"/>

@@ -36,6 +36,9 @@ export async function loadGitHubData(login) {
         query: `query($login:String!){
           user(login:$login){
             contributionsCollection {
+              totalCommitContributions
+              totalIssueContributions
+              totalPullRequestContributions
               contributionCalendar {
                 totalContributions
                 weeks { contributionDays { contributionCount } }
@@ -47,10 +50,19 @@ export async function loadGitHubData(login) {
       }),
     });
     const gqlJson = await gql.json();
-    const cal = gqlJson?.data?.user?.contributionsCollection?.contributionCalendar;
+    const coll = gqlJson?.data?.user?.contributionsCollection;
+    const cal = coll?.contributionCalendar;
     if (cal) {
-      stats.commits = cal.totalContributions ?? stats.commits;
+      stats.commits = cal.totalContributions ?? coll.totalCommitContributions ?? stats.commits;
       weeks = cal.weeks;
+    }
+    if (coll) {
+      if (coll.totalPullRequestContributions != null) {
+        stats.prs = coll.totalPullRequestContributions;
+      }
+      if (coll.totalIssueContributions != null) {
+        stats.issues = coll.totalIssueContributions;
+      }
     }
   } catch {
     /* use fallbacks */

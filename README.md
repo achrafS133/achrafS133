@@ -2,7 +2,9 @@
 
 # ER-RAHOUTI Achraf
 
-**Data & AI Engineer** · achrafS133 · Morocco
+**Data & AI Engineer · Applied ML · GenAI Systems** · Morocco
+
+I build lakehouse pipelines and production-ready agent systems — governed, measurable, and shipped.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cards/dark/links.svg">
@@ -32,7 +34,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cards/dark/about.svg">
   <source media="(prefers-color-scheme: light)" srcset="cards/light/about.svg">
-  <img src="cards/dark/about.svg" width="720" height="200" alt="Git log about section">
+  <img src="cards/dark/about.svg" width="720" height="236" alt="Git log about section">
 </picture>
 </div>
 
@@ -44,7 +46,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cards/dark/stack.svg">
   <source media="(prefers-color-scheme: light)" srcset="cards/light/stack.svg">
-  <img src="cards/dark/stack.svg" width="720" height="140" alt="Technology stack blocks">
+  <img src="cards/dark/stack.svg" width="720" height="220" alt="Technology stack blocks">
 </picture>
 </div>
 

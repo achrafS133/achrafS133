@@ -51,14 +51,14 @@
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.15;0.75;0.9;1" dur="16s" begin="0.58s" repeatCount="indefinite"/>
         <animate attributeName="y" values="188;148" dur="0.25s" begin="0.58s" repeatCount="indefinite" fill="freeze"/>
       </rect><text class="lbl" x="156" y="182">PRs</text>
-      <text class="txt" x="156" y="24">48</text><rect x="288" y="180" width="10" height="10" rx="2" fill="#39d353" opacity="0">
+      <text class="txt" x="156" y="24">52</text><rect x="288" y="180" width="10" height="10" rx="2" fill="#39d353" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.15;0.75;0.9;1" dur="16s" begin="0.7s" repeatCount="indefinite"/>
         <animate attributeName="y" values="200;160" dur="0.25s" begin="0.7s" repeatCount="indefinite" fill="freeze"/>
       </rect><rect x="288" y="168" width="10" height="10" rx="2" fill="#39d353" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.15;0.75;0.9;1" dur="16s" begin="0.7799999999999999s" repeatCount="indefinite"/>
         <animate attributeName="y" values="188;148" dur="0.25s" begin="0.7799999999999999s" repeatCount="indefinite" fill="freeze"/>
       </rect><text class="lbl" x="288" y="182">issues</text>
-      <text class="txt" x="288" y="24">24</text><rect x="420" y="180" width="10" height="10" rx="2" fill="#39d353" opacity="0">
+      <text class="txt" x="288" y="24">28</text><rect x="420" y="180" width="10" height="10" rx="2" fill="#39d353" opacity="0">
         <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.15;0.75;0.9;1" dur="16s" begin="0.9000000000000001s" repeatCount="indefinite"/>
         <animate attributeName="y" values="200;160" dur="0.25s" begin="0.9000000000000001s" repeatCount="indefinite" fill="freeze"/>
       </rect><rect x="420" y="168" width="10" height="10" rx="2" fill="#39d353" opacity="0">

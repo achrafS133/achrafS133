@@ -389,15 +389,14 @@ function buildLinks(theme) {
   const links = [
     ["GitHub", profile.links.github],
     ["LinkedIn", profile.links.linkedin],
-    ["Instagram", profile.links.instagram],
+    ["X", profile.links.x],
     ["Email", profile.links.email],
   ];
   let btn = "";
   links.forEach(([label, href], i) => {
     const x = 16 + i * 172;
     btn += `<a href="${esc(href)}">
-      <g opacity="0">
-        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.78;0.92;1" dur="${CYCLE}" begin="${0.3 + i * 0.25}s" repeatCount="indefinite"/>
+      <g>
         <rect x="${x}" y="36" width="156" height="40" rx="8" fill="${theme.bg}" stroke="${theme.link}" stroke-width="2"/>
         ${Array.from({ length: 10 }, (_, k) => `<rect x="${x + 6 + k * 14}" y="42" width="6" height="6" rx="1" fill="${theme.levels[2 + (k % 3)]}"/>`).join("")}
         <text class="txt" x="${x + 78}" y="62" text-anchor="middle">${esc(label)}</text>
@@ -408,7 +407,7 @@ function buildLinks(theme) {
     theme,
     w,
     h,
-    `<g>${groupLoop("lnk", "0s")}<text class="lbl" x="20" y="18">links</text>${btn}</g>`,
+    `<g>${groupLoop("lnk", "0s")}<text class="lbl" x="20" y="18">contact · tap a button</text>${btn}</g>`,
     "Links card",
   );
 }

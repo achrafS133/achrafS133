@@ -60,14 +60,42 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ---
 
+## Analytics
+
+Contributions, PRs, issues, stars, and repos — refreshed by GitHub Actions.
+
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="cards/dark/footer.svg">
-  <source media="(prefers-color-scheme: light)" srcset="cards/light/footer.svg">
-  <img src="cards/dark/footer.svg" width="720" height="100" alt="Everything up-to-date">
+  <source media="(prefers-color-scheme: dark)" srcset="cards/dark/stats.svg">
+  <source media="(prefers-color-scheme: light)" srcset="cards/light/stats.svg">
+  <img src="cards/dark/stats.svg" width="720" height="200" alt="GitHub stats — commits, PRs, issues, stars, repos">
 </picture>
 
-[GitHub](https://github.com/achrafS133) · [LinkedIn](https://www.linkedin.com/in/achraf-errahouti-13b819359/) · [X](https://x.com/zchdev47) · [Email](mailto:achraf.errahouti.dev@gmail.com)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="cards/dark/languages.svg">
+  <source media="(prefers-color-scheme: light)" srcset="cards/light/languages.svg">
+  <img src="cards/dark/languages.svg" width="720" height="120" alt="Top languages on GitHub">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=tokyonight&amp;hide_border=true&amp;background=0D1117&amp;ring=FFA657&amp;fire=FFA657&amp;currStreakLabel=A5D6FF">
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=default&amp;hide_border=true">
+  <img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=tokyonight&amp;hide_border=true&amp;background=0D1117&amp;ring=FFA657&amp;fire=FFA657&amp;currStreakLabel=A5D6FF" width="465" height="180" alt="Contribution streak">
+</picture>
+
+</div>
+
+---
+
+## Contact
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="cards/dark/links.svg">
+  <source media="(prefers-color-scheme: light)" srcset="cards/light/links.svg">
+  <img src="cards/dark/links.svg" width="720" height="100" alt="Contact — GitHub, LinkedIn, X, Email">
+</picture>
 
 </div>

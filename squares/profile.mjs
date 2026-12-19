@@ -5,15 +5,15 @@ export const profile = {
   login: "achrafS133",
   fullName: "ER-RAHOUTI Achraf",
   name: "Achraf",
-  title: "Data & AI Engineer · Applied ML · GenAI Systems",
+  title: "Data & AI Engineer · Lakehouse · GenAI Systems",
   location: "Morocco",
   bio: "I build lakehouse pipelines and production-ready agent systems — governed, measurable, and shipped.",
   avatarUrl: "https://avatars.githubusercontent.com/u/150291453",
   email: "achraf.errahouti.dev@gmail.com",
   links: {
     github: "https://github.com/achrafS133",
-    linkedin: "https://www.linkedin.com/in/achraf-errahouti/",
-    instagram: "https://www.instagram.com/0_ash_raf_0",
+    linkedin: "https://www.linkedin.com/in/achraf-errahouti-13b819359/",
+    x: "https://x.com/zchdev47",
     email: "mailto:achraf.errahouti.dev@gmail.com",
   },
   about: [

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Animated contribution-square profile header (dark + light SVG).
- * Node 22+. npm run build:header --prefix squares
+ * Neev-style contribution-square profile header (achraf_github.jpg mosaic).
+ * npm run build:header --prefix squares
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -12,10 +12,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const OUT_DARK = path.join(ROOT, "assets", "header-hero-dark.svg");
 const OUT_LIGHT = path.join(ROOT, "assets", "header-hero-light.svg");
-
 const PHOTO_LOCAL = path.join(ROOT, "assets", "achraf_github.jpg");
-const AVATAR = "https://avatars.githubusercontent.com/u/150291453?v=4";
-const CYCLE = "14s";
+
+const CYCLE = "16s";
 const NAME = "ACHRAF";
 
 const PROFILE = {
@@ -24,25 +23,24 @@ const PROFILE = {
   login: "achrafS133",
 };
 
-/** Warm red contribution palette (reference-style). */
 const themes = {
   dark: {
-    bg: "#140f0e",
-    card: "#1c1514",
-    border: "#3a2c2a",
-    text: "#f3ebe9",
+    bg: "#120d0c",
+    card: "#1a1312",
+    border: "#382826",
+    text: "#f4ecea",
     muted: "#a89490",
-    accent: "#ff6b6b",
-    levels: ["#2a1f1e", "#5c242c", "#8b3040", "#c94555", "#ff6b6b"],
+    accent: "#ff7070",
+    levels: ["#261c1b", "#552329", "#883140", "#c94858", "#ff6b6b"],
   },
   light: {
-    bg: "#f7f2ed",
-    card: "#fffaf7",
-    border: "#e6dbd4",
-    text: "#2a1e1c",
+    bg: "#faf5f0",
+    card: "#fffbf8",
+    border: "#e7dbd3",
+    text: "#291e1c",
     muted: "#6f5e59",
-    accent: "#c94555",
-    levels: ["#efe6e1", "#e8b8bc", "#d97a86", "#c94555", "#9e2f3d"],
+    accent: "#c94858",
+    levels: ["#efe6e0", "#e8b4ba", "#da7c88", "#c94858", "#a53040"],
   },
 };
 
@@ -55,16 +53,21 @@ const FONT = {
 };
 
 const PHOTO_CELLS = 40;
-const PHOTO_CELL = 9;
+const PHOTO_CELL = 10;
 const PHOTO_GAP = 2;
 const PHOTO_STEP = PHOTO_CELL + PHOTO_GAP;
 
-const NAME_CELL = 12;
+const NAME_CELL = 14;
 const NAME_GAP = 2;
 const NAME_STEP = NAME_CELL + NAME_GAP;
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+}
+
+function seeded(i) {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
 }
 
 function nameGrid() {
@@ -86,20 +89,11 @@ function nameGrid() {
   return { grid, cols: totalCols, rows };
 }
 
-async function photoBuffer() {
-  try {
-    return await fs.readFile(PHOTO_LOCAL);
-  } catch {
-    const res = await fetch(AVATAR, { headers: { "User-Agent": "achraf-header/1.0" } });
-    if (!res.ok) throw new Error(`Avatar fetch ${res.status}`);
-    return Buffer.from(await res.arrayBuffer());
-  }
-}
-
-async function avatarLevels() {
-  const buf = await photoBuffer();
+async function photoLevels() {
+  const buf = await fs.readFile(PHOTO_LOCAL);
   const { data, info } = await sharp(buf)
-    .resize(PHOTO_CELLS, PHOTO_CELLS, { fit: "cover" })
+    .resize(PHOTO_CELLS, PHOTO_CELLS, { fit: "cover", position: "attention" })
+    .modulate({ saturation: 1.05 })
     .raw()
     .toBuffer({ resolveWithObject: true });
   const levels = [];
@@ -108,33 +102,44 @@ async function avatarLevels() {
     const g = data[i * info.channels + 1];
     const b = data[i * info.channels + 2];
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    levels.push(Math.min(4, Math.floor(lum * 4.8)));
+    levels.push(Math.min(4, Math.floor(Math.pow(lum, 0.82) * 5)));
   }
   return levels;
 }
 
 function buildSvg(theme, photoLevels) {
-  const w = 820;
-  const h = 240;
+  const w = 860;
+  const h = 252;
   const photoW = PHOTO_CELLS * PHOTO_STEP - PHOTO_GAP;
-  const px = 28;
-  const py = 36;
+  const px = 32;
+  const py = 40;
 
   let photoRects = "";
+  let pi = 0;
   for (let y = 0; y < PHOTO_CELLS; y++) {
     for (let x = 0; x < PHOTO_CELLS; x++) {
       const lv = photoLevels[y * PHOTO_CELLS + x];
-      const t = (x + y) * 0.012;
-      const r0 = theme.levels[Math.floor(Math.random() * 4) + 1];
+      const noise = theme.levels[1 + Math.floor(seeded(pi) * 3)];
+      const begin = (x + y) * 0.011;
       photoRects += `<rect x="${px + x * PHOTO_STEP}" y="${py + y * PHOTO_STEP}" width="${PHOTO_CELL}" height="${PHOTO_CELL}" rx="2" fill="${theme.levels[0]}">
-        <animate attributeName="fill" values="${theme.levels[0]};${r0};${theme.levels[lv]};${theme.levels[lv]};${r0};${theme.levels[0]}" keyTimes="0;0.1;0.32;0.75;0.9;1" dur="${CYCLE}" begin="${t}s" repeatCount="indefinite"/>
+        <animate attributeName="fill" values="${theme.levels[0]};${noise};${theme.levels[lv]};${theme.levels[lv]};${theme.levels[0]}" keyTimes="0;0.14;0.38;0.78;0.95" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
       </rect>`;
+      pi++;
     }
   }
 
   const { grid, cols, rows } = nameGrid();
-  const nx = px + photoW + 36;
-  const ny = py + 8;
+  const nx = px + photoW + 40;
+  const ny = py + 4;
+
+  const onOrder = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (grid[r * cols + c]) onOrder.push(r * cols + c);
+    }
+  }
+  const onRank = new Map(onOrder.map((i, n) => [i, n]));
+
   let nameRects = "";
   let idx = 0;
   for (let r = 0; r < rows; r++) {
@@ -142,42 +147,43 @@ function buildSvg(theme, photoLevels) {
       const on = grid[r * cols + c];
       const x = nx + c * NAME_STEP;
       const y = ny + r * NAME_STEP;
-      const rand = Math.floor(Math.random() * 3) + 1;
-      const delay = 0.5 + idx * 0.05;
-      const target = on ? 4 : rand;
-      const dim = on ? 1 : 0.45;
-      nameRects += `<rect x="${x}" y="${y}" width="${NAME_CELL}" height="${NAME_CELL}" rx="2.5" fill="${theme.levels[rand]}" opacity="${dim}">
-        <animate attributeName="fill" values="${theme.levels[rand]};${theme.levels[target]};${theme.levels[target]};${theme.levels[rand]}" keyTimes="0;0.24;0.76;1" dur="${CYCLE}" begin="${delay}s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.25;${dim};${dim};0.25" keyTimes="0;0.24;0.76;1" dur="${CYCLE}" begin="${delay}s" repeatCount="indefinite"/>
-      </rect>`;
+      const bg = theme.levels[1 + Math.floor(seeded(1000 + idx) * 2)];
+      const sparkle = theme.levels[2 + Math.floor(seeded(2000 + idx) * 2)];
+
+      if (on) {
+        const rank = onRank.get(idx) ?? 0;
+        const begin = 0.42 + rank * 0.045;
+        nameRects += `<rect x="${x}" y="${y}" width="${NAME_CELL}" height="${NAME_CELL}" rx="3" fill="${bg}">
+          <animate attributeName="fill" values="${bg};${sparkle};${theme.levels[4]};${theme.levels[4]};${bg}" keyTimes="0;0.2;0.38;0.8;0.96" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0.8;1;1;0.35" keyTimes="0;0.25;0.4;0.8;0.96" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
+        </rect>`;
+      } else {
+        nameRects += `<rect x="${x}" y="${y}" width="${NAME_CELL}" height="${NAME_CELL}" rx="3" fill="${theme.levels[0]}" opacity="0.55">
+          <animate attributeName="fill" values="${theme.levels[0]};${bg};${bg};${theme.levels[0]}" keyTimes="0;0.2;0.78;0.96" dur="${CYCLE}" begin="${0.1 + seeded(idx) * 0.3}s" repeatCount="indefinite"/>
+        </rect>`;
+      }
       idx++;
     }
   }
 
-  const tagY = ny + rows * NAME_STEP + 28;
-  const inner = `
+  const tagY = ny + rows * NAME_STEP + 32;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="ACHRAF contribution grid header">
 <rect width="100%" height="100%" rx="16" fill="${theme.bg}"/>
 <rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="14.5" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.muted}" x="28" y="22">■ ${esc(PROFILE.login)} · header</text>
-<g opacity="0.92">
-  ${photoRects}
-</g>
-<g>
-  ${nameRects}
-</g>
+<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.accent}" x="32" y="24">■</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.muted}" x="46" y="24">${esc(PROFILE.login)} · header</text>
+<g>${photoRects}</g>
+<g>${nameRects}</g>
 <text font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY}">${esc(PROFILE.title)}</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="12" fill="${theme.muted}" x="${nx}" y="${tagY + 22}">📍 ${esc(PROFILE.location)}</text>`;
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Achraf contribution grid header">
-${inner}
+<text font-family="ui-monospace,Consolas,monospace" font-size="12" fill="${theme.muted}" x="${nx}" y="${tagY + 22}"><tspan fill="${theme.accent}">■</tspan> ${esc(PROFILE.location)}</text>
 </svg>`;
 }
 
 async function main() {
-  const photoLevels = await avatarLevels();
-  await fs.writeFile(OUT_DARK, buildSvg(themes.dark, photoLevels), "utf8");
-  await fs.writeFile(OUT_LIGHT, buildSvg(themes.light, photoLevels), "utf8");
+  const levels = await photoLevels();
+  await fs.writeFile(OUT_DARK, buildSvg(themes.dark, levels), "utf8");
+  await fs.writeFile(OUT_LIGHT, buildSvg(themes.light, levels), "utf8");
   console.log("Wrote", OUT_DARK, OUT_LIGHT);
 }
 

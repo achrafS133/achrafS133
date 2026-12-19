@@ -1,5 +1,11 @@
 ﻿<div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-hero-light.svg">
+  <img src="assets/header-hero-dark.svg" width="820" height="240" alt="ACHRAF — contribution grid header">
+</picture>
+
 <img src="assets/banner.png" width="100%" alt="ER-RAHOUTI Achraf — Data &amp; AI Engineer" />
 
 # ER-RAHOUTI Achraf

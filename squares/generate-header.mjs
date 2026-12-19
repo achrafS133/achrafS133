@@ -53,14 +53,19 @@ const FONT = {
   F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
 };
 
+/** 40×40 source grid, compact draw (~240px) like neevbuilds */
 const PHOTO_CELLS = 40;
-const PHOTO_CELL = 9;
-const PHOTO_GAP = 2;
+const PHOTO_CELL = 5;
+const PHOTO_GAP = 1;
 const PHOTO_STEP = PHOTO_CELL + PHOTO_GAP;
 
-const NAME_CELL = 11;
+const NAME_CELL = 12;
 const NAME_GAP = 2;
 const NAME_STEP = NAME_CELL + NAME_GAP;
+
+const PAD_X = 24;
+const PAD_Y = 30;
+const COL_GAP = 26;
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -128,15 +133,16 @@ async function photoLevels() {
 function buildSvg(theme, photoLevels) {
   const { grid, cols, rows } = nameGrid();
   const photoW = PHOTO_CELLS * PHOTO_STEP - PHOTO_GAP;
-  const px = 28;
-  const py = 38;
-  const nx = px + photoW + 32;
-  const nameW = cols * NAME_STEP;
-  const photoH = PHOTO_CELLS * PHOTO_STEP - PHOTO_GAP;
-  const ny = py + 2;
-  const tagY = ny + rows * NAME_STEP + 26;
-  const w = Math.max(nx + nameW + 36, nx + 520);
-  const h = Math.max(py + photoH + 20, tagY + 44);
+  const photoH = photoW;
+  const px = PAD_X;
+  const py = PAD_Y;
+  const nameBlockH = rows * NAME_STEP - NAME_GAP;
+  const ny = py + Math.max(0, Math.floor((photoH - nameBlockH) / 2));
+  const nx = px + photoW + COL_GAP;
+  const nameW = cols * NAME_STEP - NAME_GAP;
+  const w = nx + nameW + PAD_X;
+  const tagY = ny + nameBlockH + 12;
+  const h = Math.max(py + photoH + PAD_Y, tagY + 52);
 
   let photoRects = "";
   for (let y = 0; y < PHOTO_CELLS; y++) {
@@ -144,7 +150,7 @@ function buildSvg(theme, photoLevels) {
       const lv = photoLevels[y * PHOTO_CELLS + x];
       const target = theme.levels[lv];
       const begin = (x + y) * 0.008;
-      photoRects += `<rect x="${px + x * PHOTO_STEP}" y="${py + y * PHOTO_STEP}" width="${PHOTO_CELL}" height="${PHOTO_CELL}" rx="2" fill="${target}" opacity="1">
+      photoRects += `<rect x="${px + x * PHOTO_STEP}" y="${py + y * PHOTO_STEP}" width="${PHOTO_CELL}" height="${PHOTO_CELL}" rx="1.2" fill="${target}" opacity="1">
         <animate attributeName="opacity" values="0.72;1;1;0.85" keyTimes="0;0.18;0.9;1" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
       </rect>`;
     }
@@ -180,19 +186,17 @@ function buildSvg(theme, photoLevels) {
     }
   }
 
-  const title1 = "Data & AI Engineer · Applied ML";
-  const title2 = "GenAI Systems";
+  const title = PROFILE.title;
   return { svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="ACHRAF contribution grid header">
-<rect width="100%" height="100%" rx="16" fill="${theme.bg}"/>
-<rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="14.5" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.accent}" x="28" y="22">■</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.muted}" x="42" y="22">${esc(PROFILE.login)} · header</text>
+<rect width="100%" height="100%" rx="14" fill="${theme.bg}"/>
+<rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="12.5" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
+<text font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="${theme.accent}" x="${PAD_X}" y="20">■</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="${theme.muted}" x="${PAD_X + 14}" y="20">${esc(PROFILE.login)} · header</text>
 <g>${photoRects}</g>
 <g>${nameRects}</g>
-<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY}">${esc(title1)}</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY + 18}">${esc(title2)}</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" fill="${theme.muted}" x="${nx}" y="${tagY + 38}"><tspan fill="${theme.accent}">■</tspan> ${esc(PROFILE.location)}</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY}">${esc(title)}</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="10" fill="${theme.muted}" x="${nx}" y="${tagY + 18}"><tspan fill="${theme.accent}">■</tspan> ${esc(PROFILE.location)}</text>
 </svg>`, w, h };
 }
 

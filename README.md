@@ -106,7 +106,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 Public stats recruiters see at a glance — live from GitHub.
 
-<table width="100%">
+<table width="100%" align="center">
 <tr>
 <th align="center" width="50%">Overview</th>
 <th align="center" width="50%">Top languages</th>

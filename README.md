@@ -110,38 +110,46 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 Public stats recruiters see at a glance — live from GitHub.
 
-<div align="center">
-
-<table>
+<table width="100%">
 <tr>
+<th align="left" width="18%">View</th>
+<th align="left" width="42%">Overview</th>
+<th align="left" width="40%">Top languages</th>
+</tr>
+<tr>
+<td valign="top"><strong>Profile</strong></td>
 <td valign="top">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=default&amp;hide_border=true&amp;border_radius=10">
-  <img src="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10" width="465" height="195" alt="GitHub stats">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10&amp;card_width=420">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=default&amp;hide_border=true&amp;border_radius=10&amp;card_width=420">
+  <img src="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10&amp;card_width=420" width="100%" height="195" alt="GitHub stats">
 </picture>
 
 </td>
 <td valign="top">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=default&amp;hide_border=true&amp;border_radius=10">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10" width="365" height="195" alt="Top languages">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10&amp;card_width=380">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=default&amp;hide_border=true&amp;border_radius=10&amp;card_width=380">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10&amp;card_width=380" width="100%" height="195" alt="Top languages">
+</picture>
+
+</td>
+</tr>
+<tr>
+<td valign="top"><strong>Streak</strong></td>
+<td valign="top" colspan="2">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3&amp;width=820">
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=default&amp;hide_border=true&amp;width=820">
+  <img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3&amp;width=820" width="100%" height="180" alt="Contribution streak">
 </picture>
 
 </td>
 </tr>
 </table>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3">
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=default&amp;hide_border=true">
-  <img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3" width="465" height="180" alt="Contribution streak">
-</picture>
-
-</div>
 
 ---
 

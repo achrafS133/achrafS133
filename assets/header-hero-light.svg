@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="981" height="248" viewBox="0 0 981 248" role="img" aria-label="ACHRAF contribution grid header">
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="496" viewBox="0 0 1018 496" role="img" aria-label="ACHRAF contribution grid header">
 <rect width="100%" height="100%" rx="16" fill="#faf5f0"/>
-<rect x="1.5" y="1.5" width="978" height="245" rx="14.5" fill="#fffbf8" stroke="#e7dbd3" stroke-width="1.5"/>
+<rect x="1.5" y="1.5" width="1015" height="493" rx="14.5" fill="#fffbf8" stroke="#e7dbd3" stroke-width="1.5"/>
 <text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="#c94858" x="28" y="22">■</text>
 <text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="#6f5e59" x="42" y="22">achrafS133 · header</text>
 <g><rect x="28" y="38" width="9" height="9" rx="2" fill="#e8a8b0" opacity="1">
@@ -3402,6 +3402,7 @@
         </rect><rect x="875" y="118" width="11" height="11" rx="2.5" fill="#e8ddd6" opacity="0.65"/><rect x="888" y="118" width="11" height="11" rx="2.5" fill="#a53040">
           <animate attributeName="opacity" values="0.35;1;1;1;0.45" keyTimes="0;0.28;0.4;0.82;1" dur="16s" begin="4.2299999999999995s" repeatCount="indefinite"/>
         </rect><rect x="901" y="118" width="11" height="11" rx="2.5" fill="#e8ddd6" opacity="0.65"/><rect x="914" y="118" width="11" height="11" rx="2.5" fill="#e8ddd6" opacity="0.65"/><rect x="927" y="118" width="11" height="11" rx="2.5" fill="#e8ddd6" opacity="0.65"/><rect x="940" y="118" width="11" height="11" rx="2.5" fill="#e8ddd6" opacity="0.65"/></g>
-<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="#291e1c" x="498" y="159">Data &amp; AI Engineer · Applied ML · GenAI Systems</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f5e59" x="498" y="179"><tspan fill="#c94858">■</tspan> Morocco</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="#291e1c" x="498" y="157">Data &amp; AI Engineer · Applied ML</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="#291e1c" x="498" y="175">GenAI Systems</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f5e59" x="498" y="195"><tspan fill="#c94858">■</tspan> Morocco</text>
 </svg>

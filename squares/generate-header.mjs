@@ -132,9 +132,11 @@ function buildSvg(theme, photoLevels) {
   const py = 38;
   const nx = px + photoW + 32;
   const nameW = cols * NAME_STEP;
-  const w = nx + nameW + 28;
-  const h = 248;
+  const photoH = PHOTO_CELLS * PHOTO_STEP - PHOTO_GAP;
   const ny = py + 2;
+  const tagY = ny + rows * NAME_STEP + 26;
+  const w = Math.max(nx + nameW + 36, nx + 520);
+  const h = Math.max(py + photoH + 20, tagY + 44);
 
   let photoRects = "";
   for (let y = 0; y < PHOTO_CELLS; y++) {
@@ -178,7 +180,8 @@ function buildSvg(theme, photoLevels) {
     }
   }
 
-  const tagY = ny + rows * NAME_STEP + 28;
+  const title1 = "Data & AI Engineer · Applied ML";
+  const title2 = "GenAI Systems";
   return { svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="ACHRAF contribution grid header">
 <rect width="100%" height="100%" rx="16" fill="${theme.bg}"/>
@@ -187,8 +190,9 @@ function buildSvg(theme, photoLevels) {
 <text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.muted}" x="42" y="22">${esc(PROFILE.login)} · header</text>
 <g>${photoRects}</g>
 <g>${nameRects}</g>
-<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY}">${esc(PROFILE.title)}</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" fill="${theme.muted}" x="${nx}" y="${tagY + 20}"><tspan fill="${theme.accent}">■</tspan> ${esc(PROFILE.location)}</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY}">${esc(title1)}</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY + 18}">${esc(title2)}</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="11" fill="${theme.muted}" x="${nx}" y="${tagY + 38}"><tspan fill="${theme.accent}">■</tspan> ${esc(PROFILE.location)}</text>
 </svg>`, w, h };
 }
 

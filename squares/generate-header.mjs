@@ -19,9 +19,7 @@ const CYCLE = "16s";
 const NAME = "ACHRAF";
 
 const PROFILE = {
-  title: "Data & AI Engineer · Applied ML · GenAI Systems",
-  location: "Morocco",
-  login: "achrafS133",
+  title: "Data & AI Engineer · Lakehouse · GenAI",
 };
 
 const themes = {
@@ -141,8 +139,8 @@ function buildSvg(theme, photoLevels) {
   const nx = px + photoW + COL_GAP;
   const nameW = cols * NAME_STEP - NAME_GAP;
   const w = nx + nameW + PAD_X;
-  const tagY = ny + nameBlockH + 12;
-  const h = Math.max(py + photoH + PAD_Y, tagY + 52);
+  const tagY = ny + nameBlockH + 14;
+  const h = Math.max(py + photoH + PAD_Y, tagY + 28);
 
   let photoRects = "";
   for (let y = 0; y < PHOTO_CELLS; y++) {
@@ -191,12 +189,9 @@ function buildSvg(theme, photoLevels) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="ACHRAF contribution grid header">
 <rect width="100%" height="100%" rx="14" fill="${theme.bg}"/>
 <rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="12.5" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
-<text font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="${theme.accent}" x="${PAD_X}" y="20">■</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="${theme.muted}" x="${PAD_X + 14}" y="20">${esc(PROFILE.login)} · header</text>
 <g>${photoRects}</g>
 <g>${nameRects}</g>
 <text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="${theme.text}" x="${nx}" y="${tagY}">${esc(title)}</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="10" fill="${theme.muted}" x="${nx}" y="${tagY + 18}"><tspan fill="${theme.accent}">■</tspan> ${esc(PROFILE.location)}</text>
 </svg>`, w, h };
 }
 

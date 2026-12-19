@@ -2,8 +2,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="801" height="299" viewBox="0 0 801 299" role="img" aria-label="ACHRAF contribution grid header">
 <rect width="100%" height="100%" rx="14" fill="#120d0c"/>
 <rect x="1.5" y="1.5" width="798" height="296" rx="12.5" fill="#1a1312" stroke="#382826" stroke-width="1.5"/>
-<text font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="#ff7070" x="24" y="20">■</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="600" fill="#a89490" x="38" y="20">achrafS133 · header</text>
 <g><rect x="24" y="30" width="5" height="5" rx="1.2" fill="#6a2c38" opacity="1">
         <animate attributeName="opacity" values="0.72;1;1;0.85" keyTimes="0;0.18;0.9;1" dur="16s" begin="0s" repeatCount="indefinite"/>
       </rect><rect x="30" y="30" width="5" height="5" rx="1.2" fill="#6a2c38" opacity="1">
@@ -3402,6 +3400,5 @@
         </rect><rect x="695" y="185" width="12" height="12" rx="2.5" fill="#322523" opacity="0.65"/><rect x="709" y="185" width="12" height="12" rx="2.5" fill="#ff6b6b">
           <animate attributeName="opacity" values="0.35;1;1;1;0.45" keyTimes="0;0.28;0.4;0.82;1" dur="16s" begin="4.2299999999999995s" repeatCount="indefinite"/>
         </rect><rect x="723" y="185" width="12" height="12" rx="2.5" fill="#322523" opacity="0.65"/><rect x="737" y="185" width="12" height="12" rx="2.5" fill="#322523" opacity="0.65"/><rect x="751" y="185" width="12" height="12" rx="2.5" fill="#322523" opacity="0.65"/><rect x="765" y="185" width="12" height="12" rx="2.5" fill="#322523" opacity="0.65"/></g>
-<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="#f4ecea" x="289" y="209">Data &amp; AI Engineer · Applied ML · GenAI Systems</text>
-<text font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#a89490" x="289" y="227"><tspan fill="#ff7070">■</tspan> Morocco</text>
+<text font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="#f4ecea" x="289" y="211">Data &amp; AI Engineer · Lakehouse · GenAI</text>
 </svg>

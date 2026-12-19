@@ -27,11 +27,24 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ## What I build
 
-| Track | Examples |
-|-------|----------|
-| **Data platforms** | Lakehouse, Kafka streaming, governed ETL, Fabric / Databricks |
-| **Applied ML** | Time-series CV, graphs (GCN), evaluation with real KPIs |
-| **GenAI systems** | Multi-agent orchestration, RAG, tool-use, human-in-the-loop |
+<table width="100%">
+<tr>
+<th align="left" width="22%">Track</th>
+<th align="left" width="78%">Examples</th>
+</tr>
+<tr>
+<td valign="top"><strong>Data platforms</strong></td>
+<td>Lakehouse, Kafka streaming, governed ETL, Fabric / Databricks</td>
+</tr>
+<tr>
+<td valign="top"><strong>Applied ML</strong></td>
+<td>Time-series CV, graphs (GCN), evaluation with real KPIs</td>
+</tr>
+<tr>
+<td valign="top"><strong>GenAI systems</strong></td>
+<td>Multi-agent orchestration, RAG, tool-use, human-in-the-loop</td>
+</tr>
+</table>
 
 ---
 

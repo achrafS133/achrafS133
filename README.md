@@ -92,10 +92,9 @@ Contributions, PRs, issues, stars, and repos — refreshed by GitHub Actions.
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="cards/dark/links.svg">
-  <source media="(prefers-color-scheme: light)" srcset="cards/light/links.svg">
-  <img src="cards/dark/links.svg" width="720" height="100" alt="Contact — GitHub, LinkedIn, X, Email">
-</picture>
+[![GitHub](https://img.shields.io/badge/GitHub-achrafS133-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
+[![X](https://img.shields.io/badge/X-@zchdev47-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/zchdev47)
+[![Gmail](https://img.shields.io/badge/Gmail-Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
 
 </div>

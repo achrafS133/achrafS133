@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DARK = path.join(ROOT, "assets", "header-hero-dark.svg");
 const OUT_LIGHT = path.join(ROOT, "assets", "header-hero-light.svg");
 const PHOTO_LOCAL = path.join(ROOT, "assets", "achraf_github.jpg");
+const AVATAR_URL = "https://avatars.githubusercontent.com/u/150291453?v=4";
 
 const CYCLE = "16s";
 const NAME = "ACHRAF";
@@ -89,11 +90,23 @@ function nameGrid() {
   return { grid, cols: totalCols, rows };
 }
 
+async function photoBuffer() {
+  try {
+    return await fs.readFile(PHOTO_LOCAL);
+  } catch {
+    const res = await fetch(AVATAR_URL, { headers: { "User-Agent": "achraf-header/1.0" } });
+    if (!res.ok) throw new Error(`Avatar ${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  }
+}
+
 async function photoLevels() {
-  const buf = await fs.readFile(PHOTO_LOCAL);
+  const buf = await photoBuffer();
   const { data, info } = await sharp(buf)
     .resize(PHOTO_CELLS, PHOTO_CELLS, { fit: "cover", position: "attention" })
-    .modulate({ saturation: 1.05 })
+    .normalize()
+    .linear(1.35, -0.12)
+    .modulate({ saturation: 1.12 })
     .raw()
     .toBuffer({ resolveWithObject: true });
   const levels = [];
@@ -102,7 +115,9 @@ async function photoLevels() {
     const g = data[i * info.channels + 1];
     const b = data[i * info.channels + 2];
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    levels.push(Math.min(4, Math.floor(Math.pow(lum, 0.82) * 5)));
+    let lv = Math.round(lum * 4.6 + 0.35);
+    if (lum > 0.06 && lv < 1) lv = 1;
+    levels.push(Math.min(4, Math.max(0, lv)));
   }
   return levels;
 }
@@ -119,10 +134,12 @@ function buildSvg(theme, photoLevels) {
   for (let y = 0; y < PHOTO_CELLS; y++) {
     for (let x = 0; x < PHOTO_CELLS; x++) {
       const lv = photoLevels[y * PHOTO_CELLS + x];
-      const noise = theme.levels[1 + Math.floor(seeded(pi) * 3)];
-      const begin = (x + y) * 0.011;
-      photoRects += `<rect x="${px + x * PHOTO_STEP}" y="${py + y * PHOTO_STEP}" width="${PHOTO_CELL}" height="${PHOTO_CELL}" rx="2" fill="${theme.levels[0]}">
-        <animate attributeName="fill" values="${theme.levels[0]};${noise};${theme.levels[lv]};${theme.levels[lv]};${theme.levels[0]}" keyTimes="0;0.14;0.38;0.78;0.95" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
+      const target = theme.levels[lv];
+      const mid = theme.levels[Math.min(4, lv + 1)];
+      const begin = (x + y) * 0.009;
+      photoRects += `<rect x="${px + x * PHOTO_STEP}" y="${py + y * PHOTO_STEP}" width="${PHOTO_CELL}" height="${PHOTO_CELL}" rx="2" fill="${target}">
+        <animate attributeName="fill" values="${theme.levels[0]};${mid};${target};${target};${target};${mid}" keyTimes="0;0.12;0.28;0.88;0.96;1" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;1;1;1;0.9" keyTimes="0;0.2;0.35;0.9;1" dur="${CYCLE}" begin="${begin}s" repeatCount="indefinite"/>
       </rect>`;
       pi++;
     }

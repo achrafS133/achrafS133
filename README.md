@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/header-hero-light.svg">
-  <img src="assets/header-hero-dark.svg" width="801" height="299" alt="ACHRAF — contribution-square header">
+  <img src="assets/header-hero-dark.svg" width="100%" alt="ACHRAF — contribution-square header">
 </picture>
 
 **ER-RAHOUTI Achraf** · Morocco

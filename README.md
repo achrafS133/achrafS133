@@ -141,7 +141,7 @@ Public stats recruiters see at a glance — live from GitHub.
 
 ## Contact
 
-<table width="100%">
+<table width="100%" align="center" >
 <tr>
 <td width="33%" align="center" valign="middle">
 

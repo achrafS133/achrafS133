@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="About git log card">
+<style>
+  .lbl { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #656d76; }
+  .txt { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2328; }
+</style>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<rect x="1" y="1" width="718" height="198" rx="11" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.72;0.88;1" dur="16s" begin="0.2s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" values="0 6;0 0;0 0;0 -4;0 6" keyTimes="0;0.08;0.72;0.88;1" dur="16s" begin="0.2s" repeatCount="indefinite"/>
+<text class="lbl" x="24" y="18">git log --oneline</text>
+<line x1="48" y1="40" x2="48" y2="152" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"
+  stroke-dasharray="112" stroke-dashoffset="112">
+  <animate attributeName="stroke-dashoffset" values="112;0;0;112" keyTimes="0;0.2;0.78;1" dur="16s" repeatCount="indefinite"/>
+</line>
+<circle cx="48" cy="40" r="5" fill="#1a7f37" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="0.55s" repeatCount="indefinite"/>
+    </circle><circle cx="48" cy="68" r="5" fill="#1a7f37" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="1.4s" repeatCount="indefinite"/>
+    </circle><circle cx="48" cy="96" r="5" fill="#1a7f37" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="2.25s" repeatCount="indefinite"/>
+    </circle><circle cx="48" cy="124" r="5" fill="#1a7f37" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.14;0.75;0.9;1" dur="16s" begin="3.0999999999999996s" repeatCount="indefinite"/>
+    </circle>
+<text class="txt" x="88" y="44" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="0.6s" repeatCount="indefinite"/>
+        feat: ship lakehouse pipelines on Azure &amp; Fabric
+      </text>
+<text class="txt" x="88" y="72" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="1.5s" repeatCount="indefinite"/>
+        feat: production GenAI — LangGraph, RAG, tool-use
+      </text>
+<text class="txt" x="88" y="100" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="2.4s" repeatCount="indefinite"/>
+        chore: govern data with Delta, Airflow, Kafka
+      </text>
+<text class="txt" x="88" y="128" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.75;0.9;1" dur="16s" begin="3.3000000000000003s" repeatCount="indefinite"/>
+        docs: Morocco · Data &amp; AI Engineer
+      </text>
+</g>
+</svg>

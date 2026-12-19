@@ -35,20 +35,28 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ---
 
-<div align="center">
-
-<img src="assets/engine-left-panel.jpg" width="480" height="640" alt="Data & AI stack engine — toolbox portrait" />
-
-</div>
-
----
-
 ## Stack
 
+<table>
+<tr>
+<td valign="top" align="left">
+
 **Languages** · Python · SQL · TypeScript · Java · Bash  
+<br><br>
 **Data** · Databricks · Delta · Airflow · Kafka · Spark · Fabric · PostgreSQL · BigQuery  
+<br><br>
 **AI** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Neo4j · Qdrant · Streamlit  
+<br><br>
 **Delivery** · Linux · Docker · Azure · Power BI · Git · GitHub Actions · VS Code / Cursor
+
+</td>
+<td valign="top" align="right" width="340">
+
+<img src="assets/engine-left-panel.jpg" width="320" height="427" alt="Data & AI stack engine — toolbox portrait" />
+
+</td>
+</tr>
+</table>
 
 ---
 

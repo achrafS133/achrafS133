@@ -6,8 +6,6 @@
   <img src="assets/header-hero-dark.svg" width="860" height="252" alt="ACHRAF — contribution grid header">
 </picture>
 
-<img src="assets/banner.png" width="100%" alt="ER-RAHOUTI Achraf — Data &amp; AI Engineer" />
-
 # ER-RAHOUTI Achraf
 
 **Data & AI Engineer · Applied ML · GenAI Systems** · Morocco

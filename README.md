@@ -27,22 +27,26 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ## What I build
 
-<table width="300%">
+<table width="100%">
 <tr>
-<th align="left" width="70%">Track</th>
-<th align="left" width="230%">Examples</th>
+<th align="left" width="18%">Track</th>
+<th align="left" width="42%">Examples</th>
+<th align="left" width="40%">Typical stack</th>
 </tr>
 <tr>
 <td valign="top"><strong>Data platforms</strong></td>
-<td>Lakehouse, Kafka streaming, governed ETL, Fabric / Databricks</td>
+<td>Lakehouse, Kafka streaming, governed ETL, medallion architectures</td>
+<td>Fabric · Databricks · Delta · Airflow · Kafka · Spark</td>
 </tr>
 <tr>
 <td valign="top"><strong>Applied ML</strong></td>
 <td>Time-series CV, graphs (GCN), evaluation with real KPIs</td>
+<td>PyTorch · MLflow · XGBoost · Streamlit · BigQuery</td>
 </tr>
 <tr>
 <td valign="top"><strong>GenAI systems</strong></td>
 <td>Multi-agent orchestration, RAG, tool-use, human-in-the-loop</td>
+<td>LangGraph · FastAPI · Neo4j · Qdrant · Ollama</td>
 </tr>
 </table>
 

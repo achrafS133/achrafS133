@@ -35,6 +35,14 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ---
 
+<div align="center">
+
+<img src="assets/engine-left-panel.jpg" width="480" height="640" alt="Data & AI stack engine — toolbox portrait" />
+
+</div>
+
+---
+
 ## Stack
 
 **Languages** · Python · SQL · TypeScript · Java · Bash  

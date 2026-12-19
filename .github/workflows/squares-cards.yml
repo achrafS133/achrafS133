@@ -18,11 +18,11 @@ jobs:
           node-version: "22"
       - run: npm ci
         working-directory: squares
-      - run: npm run build:readme
+      - run: npm run build
         working-directory: squares
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh contribution-square SVG cards"
-          file_pattern: cards/**/*.svg README.md
+          file_pattern: cards/**/*.svg

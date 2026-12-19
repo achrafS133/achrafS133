@@ -143,17 +143,17 @@ Public stats recruiters see at a glance — live from GitHub.
 
 <table width="100%" cellspacing="8">
 <tr>
-<td width="33%" align="center" valign="middle" colspan="2">
+<td width="50%" align="center" valign="middle" colspan="2">
 
 <a href="https://github.com/achrafS133"><img src="https://img.shields.io/badge/GitHub-@achrafS133-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" width="100%" height="32" alt="GitHub"></a>
 
 </td>
-<td width="33%" align="center" valign="middle" colspan="2">
+<td width="50%" align="center" valign="middle" colspan="2">
 
-<a href="https://www.linkedin.com/in/achraf-errahouti-13b819359/"><img src="https://img.shields.io/badge/LinkedIn-Achraf_El_Rahouti-0077B5?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" width="100%" height="32" alt="LinkedIn"></a>
+<a href="https://www.linkedin.com/in/achraf-errahouti-13b819359/"><img src="https://img.shields.io/badge/LinkedIn-Achraf_ER_Rahouti-0077B5?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" width="100%" height="32" alt="LinkedIn"></a>
 
 </td>
-<td width="33%" align="center" valign="middle" colspan="2">
+<td width="100%" align="center" valign="middle" colspan="2">
 
 <a href="https://x.com/zchdev47"><img src="https://img.shields.io/badge/X-@zchdev47-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" width="100%" height="32" alt="X"></a>
 

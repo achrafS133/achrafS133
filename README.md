@@ -16,12 +16,33 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ## Selected work
 
-| Project | Impact | Stack |
-|---------|--------|-------|
-| [**The Second Brain (CogOS)**](https://github.com/achrafS133/SECOND_BRAIN) | Enterprise knowledge + telemetry with multi-agent orchestration | LangGraph · Graph-RAG · Neo4j · Qdrant · Kafka · FastAPI |
-| [**OpenAudit-HNS**](https://github.com/achrafS133/openaudit-hns-) | Ranks shifts by energy-drift risk — **precision@10 ≈ 0.98** | Agents · Tool-calling · HITL · Ollama · NVIDIA NIM |
-| [**FinanceETLHub**](https://github.com/achrafS133/FinanceETLHub) | Finance lakehouse: RFM, fraud signals, reporting | Airflow · Star-schema · Fabric · BigQuery · Streamlit |
-| [**AgroGuard**](https://github.com/achrafS133/AgroGuard) | Food-price & market analytics on Azure | Databricks · Medallion · Unity Catalog · ADF · Power BI |
+<table width="100%">
+<tr>
+<th align="left" width="18%">Project</th>
+<th align="left" width="42%">Impact</th>
+<th align="left" width="40%">Stack</th>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/achrafS133/SECOND_BRAIN"><strong>The Second Brain (CogOS)</strong></a></td>
+<td valign="top">Enterprise knowledge + telemetry with multi-agent orchestration</td>
+<td valign="top">LangGraph · Graph-RAG · Neo4j · Qdrant · Kafka · FastAPI</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/achrafS133/openaudit-hns-"><strong>OpenAudit-HNS</strong></a></td>
+<td valign="top">Ranks shifts by energy-drift risk — <strong>precision@10 ≈ 0.98</strong></td>
+<td valign="top">Agents · Tool-calling · HITL · Ollama · NVIDIA NIM</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/achrafS133/FinanceETLHub"><strong>FinanceETLHub</strong></a></td>
+<td valign="top">Finance lakehouse: RFM, fraud signals, reporting</td>
+<td valign="top">Airflow · Star-schema · Fabric · BigQuery · Streamlit</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/achrafS133/AgroGuard"><strong>AgroGuard</strong></a></td>
+<td valign="top">Food-price &amp; market analytics on Azure</td>
+<td valign="top">Databricks · Medallion · Unity Catalog · ADF · Power BI</td>
+</tr>
+</table>
 
 ---
 
@@ -54,24 +75,32 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ## Stack
 
-<table>
+<table width="100%">
 <tr>
-<td valign="top" align="left">
-
-**Languages** · Python · SQL · TypeScript · Java · Bash  
-<br><br>
-**Data** · Databricks · Delta · Airflow · Kafka · Spark · Fabric · PostgreSQL · BigQuery  
-<br><br>
-**AI** · PyTorch · LangGraph · FastAPI · MLflow · Ollama · Neo4j · Qdrant · Streamlit  
-<br><br>
-**Delivery** · Linux · Docker · Azure · Power BI · Git · GitHub Actions · VS Code / Cursor
-
-</td>
-<td valign="top" align="right" width="340">
+<th align="left" width="18%">Area</th>
+<th align="left" width="42%">Tools</th>
+<th align="center" width="40%">Engine</th>
+</tr>
+<tr>
+<td valign="top"><strong>Languages</strong></td>
+<td valign="top">Python · SQL · TypeScript · Java · Bash</td>
+<td valign="top" rowspan="4" align="center">
 
 <img src="assets/engine-left-panel.jpg" width="320" height="427" alt="Data & AI stack engine — toolbox portrait" />
 
 </td>
+</tr>
+<tr>
+<td valign="top"><strong>Data</strong></td>
+<td valign="top">Databricks · Delta · Airflow · Kafka · Spark · Fabric · PostgreSQL · BigQuery</td>
+</tr>
+<tr>
+<td valign="top"><strong>AI</strong></td>
+<td valign="top">PyTorch · LangGraph · FastAPI · MLflow · Ollama · Neo4j · Qdrant · Streamlit</td>
+</tr>
+<tr>
+<td valign="top"><strong>Delivery</strong></td>
+<td valign="top">Linux · Docker · Azure · Power BI · Git · GitHub Actions · VS Code / Cursor</td>
 </tr>
 </table>
 

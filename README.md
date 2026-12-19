@@ -108,30 +108,30 @@ Public stats recruiters see at a glance — live from GitHub.
 
 <table width="100%">
 <tr>
-<th align="left" width="18%">View</th>
-<th align="left" width="42%">Overview</th>
-<th align="left" width="40%">Top languages</th>
+<th align="center" width="50%">Overview</th>
+<th align="center" width="50%">Top languages</th>
 </tr>
 <tr>
-<td valign="top"><strong>Profile</strong></td>
-<td valign="top">
+<td align="center" valign="middle">
 
 <a href="https://github.com/achrafS133">
-<img src="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10" width="420" height="195" alt="GitHub stats">
+<img src="https://github-readme-stats.vercel.app/api?username=achrafS133&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;title_color=e6edf3&amp;icon_color=58a6ff&amp;text_color=c9d1d9&amp;border_radius=10" width="465" height="195" alt="GitHub stats">
 </a>
 
 </td>
-<td valign="top">
+<td align="center" valign="middle">
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10" width="380" height="195" alt="Top languages">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=achrafS133&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=0d1117&amp;border_radius=10" width="400" height="195" alt="Top languages">
 
 </td>
 </tr>
 <tr>
-<td valign="top"><strong>Streak</strong></td>
-<td valign="top" colspan="2">
+<th align="center" colspan="2">Contribution streak</th>
+</tr>
+<tr>
+<td align="center" colspan="2" valign="middle">
 
-<img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3&amp;width=820" width="820" height="180" alt="Contribution streak">
+<img src="https://streak-stats.demolab.com/?user=achrafS133&amp;theme=dark&amp;hide_border=true&amp;background=0D1117&amp;ring=58A6FF&amp;fire=58A6FF&amp;currStreakLabel=E6EDF3" width="830" height="195" alt="Contribution streak">
 
 </td>
 </tr>

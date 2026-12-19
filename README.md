@@ -143,15 +143,30 @@ Public stats recruiters see at a glance — live from GitHub.
 
 <table width="100%">
 <tr>
-<td align="center">
+<td width="33%" align="center" valign="middle">
 
 [![GitHub](https://img.shields.io/badge/GitHub-@achrafS133-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafS133)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Achraf_El_Rahouti-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
+
+</td>
+<td width="33%" align="center" valign="middle">
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/achraf-errahouti-13b819359/)
+
+</td>
+<td width="33%" align="center" valign="middle">
+
 [![X](https://img.shields.io/badge/X-@zchdev47-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/zchdev47)
 
-<br /><br />
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="middle" colspan="2">
 
-[![Gmail](https://img.shields.io/badge/Email-achraf.errahouti.dev@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
+[![Gmail](https://img.shields.io/badge/Gmail-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:achraf.errahouti.dev@gmail.com)
+
+</td>
+<td width="50%" align="center" valign="middle">
+
 [![Instagram](https://img.shields.io/badge/Instagram-@0_ash_raf_0-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/0_ash_raf_0)
 
 </td>

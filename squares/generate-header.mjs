@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DARK = path.join(ROOT, "assets", "header-hero-dark.svg");
 const OUT_LIGHT = path.join(ROOT, "assets", "header-hero-light.svg");
 
+const PHOTO_LOCAL = path.join(ROOT, "assets", "achraf_github.jpg");
 const AVATAR = "https://avatars.githubusercontent.com/u/150291453?v=4";
 const CYCLE = "14s";
 const NAME = "ACHRAF";
@@ -85,10 +86,18 @@ function nameGrid() {
   return { grid, cols: totalCols, rows };
 }
 
+async function photoBuffer() {
+  try {
+    return await fs.readFile(PHOTO_LOCAL);
+  } catch {
+    const res = await fetch(AVATAR, { headers: { "User-Agent": "achraf-header/1.0" } });
+    if (!res.ok) throw new Error(`Avatar fetch ${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  }
+}
+
 async function avatarLevels() {
-  const res = await fetch(AVATAR, { headers: { "User-Agent": "achraf-header/1.0" } });
-  if (!res.ok) throw new Error(`Avatar fetch ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const buf = await photoBuffer();
   const { data, info } = await sharp(buf)
     .resize(PHOTO_CELLS, PHOTO_CELLS, { fit: "cover" })
     .raw()

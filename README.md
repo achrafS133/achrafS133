@@ -27,7 +27,7 @@ I build lakehouse pipelines and production-ready agent systems — governed, mea
 
 ## What I build
 
-<table width="100%">
+<table width="300%">
 <tr>
 <th align="left" width="22%">Track</th>
 <th align="left" width="78%">Examples</th>

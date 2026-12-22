@@ -1102,9 +1102,9 @@
       </rect><rect x="436" y="36" width="7" height="7" rx="1" fill="#9be9a8" opacity="0.35">
         <animate attributeName="opacity" values="0.2;0.5;0.35;0.2" keyTimes="0;0.25;0.75;1" dur="16s" begin="7.28s" repeatCount="indefinite"/>
         <animate attributeName="fill" values="#9be9a8;#9be9a8" dur="0.2s" begin="7.28s" repeatCount="indefinite" fill="freeze"/>
-      </rect><rect x="436" y="44" width="7" height="7" rx="1" fill="#ebedf0" opacity="0.35">
+      </rect><rect x="436" y="44" width="7" height="7" rx="1" fill="#9be9a8" opacity="0.35">
         <animate attributeName="opacity" values="0.2;0.5;0.35;0.2" keyTimes="0;0.25;0.75;1" dur="16s" begin="7.3s" repeatCount="indefinite"/>
-        <animate attributeName="fill" values="#ebedf0;#ebedf0" dur="0.2s" begin="7.3s" repeatCount="indefinite" fill="freeze"/>
+        <animate attributeName="fill" values="#9be9a8;#9be9a8" dur="0.2s" begin="7.3s" repeatCount="indefinite" fill="freeze"/>
       </rect><rect x="436" y="52" width="7" height="7" rx="1" fill="#ebedf0" opacity="0.35">
         <animate attributeName="opacity" values="0.2;0.5;0.35;0.2" keyTimes="0;0.25;0.75;1" dur="16s" begin="7.32s" repeatCount="indefinite"/>
         <animate attributeName="fill" values="#ebedf0;#ebedf0" dur="0.2s" begin="7.32s" repeatCount="indefinite" fill="freeze"/>

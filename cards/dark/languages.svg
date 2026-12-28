@@ -102,9 +102,9 @@
     </rect><rect x="434" y="32" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#3572A5;#3572A5;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.1500000000000001s" repeatCount="indefinite"/>
     </rect><rect x="443" y="32" width="8" height="8" rx="1" fill="#161b22">
-      <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.175s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#161b22;#3572A5;#3572A5;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.175s" repeatCount="indefinite"/>
     </rect><rect x="452" y="32" width="8" height="8" rx="1" fill="#161b22">
-      <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.2000000000000002s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#161b22;#3572A5;#3572A5;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.2000000000000002s" repeatCount="indefinite"/>
     </rect><rect x="461" y="32" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.225s" repeatCount="indefinite"/>
     </rect><rect x="20" y="41" width="8" height="8" rx="1" fill="#161b22">
@@ -136,7 +136,7 @@
     </rect><rect x="137" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.5750000000000002s" repeatCount="indefinite"/>
     </rect><rect x="146" y="41" width="8" height="8" rx="1" fill="#161b22">
-      <animate attributeName="fill" values="#161b22;#B07219;#B07219;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.6s" repeatCount="indefinite"/>
     </rect><rect x="155" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#B07219;#B07219;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.625s" repeatCount="indefinite"/>
     </rect><rect x="164" y="41" width="8" height="8" rx="1" fill="#161b22">
@@ -164,7 +164,7 @@
     </rect><rect x="263" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#B07219;#B07219;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.925s" repeatCount="indefinite"/>
     </rect><rect x="272" y="41" width="8" height="8" rx="1" fill="#161b22">
-      <animate attributeName="fill" values="#161b22;#e34c26;#e34c26;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.9500000000000002s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#161b22;#B07219;#B07219;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.9500000000000002s" repeatCount="indefinite"/>
     </rect><rect x="281" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#e34c26;#e34c26;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="1.975s" repeatCount="indefinite"/>
     </rect><rect x="290" y="41" width="8" height="8" rx="1" fill="#161b22">
@@ -180,7 +180,7 @@
     </rect><rect x="335" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#e34c26;#e34c26;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="2.125s" repeatCount="indefinite"/>
     </rect><rect x="344" y="41" width="8" height="8" rx="1" fill="#161b22">
-      <animate attributeName="fill" values="#161b22;#3178C6;#3178C6;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="2.15s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#161b22;#e34c26;#e34c26;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="2.15s" repeatCount="indefinite"/>
     </rect><rect x="353" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#3178C6;#3178C6;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="2.1750000000000003s" repeatCount="indefinite"/>
     </rect><rect x="362" y="41" width="8" height="8" rx="1" fill="#161b22">
@@ -207,5 +207,5 @@
       <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="2.45s" repeatCount="indefinite"/>
     </rect><rect x="461" y="41" width="8" height="8" rx="1" fill="#161b22">
       <animate attributeName="fill" values="#161b22;#8B949E;#8B949E;#161b22" keyTimes="0;0.2;0.75;1" dur="16s" begin="2.475s" repeatCount="indefinite"/>
-    </rect><text class="lbl" x="20" y="108" transform="translate(0,0)">Python 47%</text><text class="lbl" x="20" y="108" transform="translate(110,0)">Jupyter Notebook 17%</text><text class="lbl" x="20" y="108" transform="translate(220,0)">Java 14%</text><text class="lbl" x="20" y="108" transform="translate(330,0)">HTML 8%</text><text class="lbl" x="20" y="108" transform="translate(440,0)">TypeScript 6%</text><text class="lbl" x="20" y="108" transform="translate(550,0)">Other 8%</text></g>
+    </rect><text class="lbl" x="20" y="108" transform="translate(0,0)">Python 49%</text><text class="lbl" x="20" y="108" transform="translate(110,0)">Jupyter Notebook 16%</text><text class="lbl" x="20" y="108" transform="translate(220,0)">Java 14%</text><text class="lbl" x="20" y="108" transform="translate(330,0)">HTML 8%</text><text class="lbl" x="20" y="108" transform="translate(440,0)">TypeScript 5%</text><text class="lbl" x="20" y="108" transform="translate(550,0)">Other 8%</text></g>
 </svg>
